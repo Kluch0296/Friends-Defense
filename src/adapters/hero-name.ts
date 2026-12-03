@@ -1,0 +1,2 @@
+export const cleanName=(raw:unknown)=>{if(typeof raw!=='string')return undefined;const name=[...raw.replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2060\u2066-\u2069\ufeff]/gu,'').trim()].slice(0,64).join('').trim();return /[\p{L}\p{N}\p{S}\p{P}]/u.test(name)?name:undefined;};
+export const heroName=(user:{globalName?:string|null;username?:string}|undefined)=>cleanName(user?.globalName)??cleanName(user?.username);

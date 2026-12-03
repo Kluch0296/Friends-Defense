@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {adminFixture} from '../admin-helpers.mjs';
+test('disabling test mode retires synthetic scenario participants immediately',async()=>{const f=await adminFixture({seedPlayers:false});try{const setup=await f.command({type:'admin-scenario',scenario:'ten-players'});assert.equal(setup.ok,true,JSON.stringify(setup));assert.equal(f.engine.publicSnapshot().players.filter(p=>p.synthetic).length,10);const disabled=await f.command({type:'admin-test-mode',enabled:false});assert.equal(disabled.ok,true,JSON.stringify(disabled));const world=f.store.load().checkpoint.world;assert.equal(world.testMode,false);assert.equal(world.players.filter(p=>p.synthetic&&p.joined).length,0);assert.equal(f.engine.publicSnapshot().players.length,0);}finally{await f.close();}});

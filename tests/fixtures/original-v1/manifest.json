@@ -1,0 +1,356 @@
+{
+  "capturedAtUtc": "2026-10-12T22:51:04.932Z",
+  "serverSha256": "d2dc903f51369f24dbda107993c9d8bbfc89654d2133644aed9e018880e02e70",
+  "method": "node:sqlite backup from actual accepted1.1 readonly databases; no live WAL copy, no env/token included",
+  "fixtures": [
+    {
+      "name": "accepted-canceled",
+      "source": "actual root integrated1.1 production, midroute cancellation and exact replay",
+      "file": "accepted-canceled.sqlite",
+      "sha256": "b508861aae4b5328b011f053774ae9d1e71d629a1d21b4d4f2de84e3cf191bc9",
+      "userVersion": 1,
+      "stateVersion": 1,
+      "revision": 1011,
+      "gameMs": 1004000,
+      "playerId": "p_6c509883-f2b5-488e-8f3a-749e4a8d0884",
+      "itemId": "item_b5b3ce8c-f213-4743-bfa6-8f851c7eb006",
+      "ownerId": "p_6c509883-f2b5-488e-8f3a-749e4a8d0884",
+      "position": {
+        "x": 10.650000000000002,
+        "y": 1.5
+      },
+      "task": null,
+      "counts": {
+        "world": 1,
+        "identities": 1,
+        "command_receipts": 7,
+        "item_locations": 1,
+        "reward_events": 1,
+        "custody_events": 1,
+        "admin_audit": 0,
+        "schema_migrations": 1
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "syntheticOnly": true
+    },
+    {
+      "name": "native-canceled",
+      "source": "actual final native1.1 saved state; task absent verified, historical moving label corrected",
+      "file": "native-canceled.sqlite",
+      "sha256": "700037aa1085d20864d68cdf5444f2d275500e08a279830fae0bf07af4cca20b",
+      "userVersion": 1,
+      "stateVersion": 1,
+      "revision": 104,
+      "gameMs": 99250,
+      "playerId": "p_393d9f2e-bca2-4e81-85c6-5508303c5604",
+      "itemId": "item_37c86c39-3467-4975-b924-39ba14482e57",
+      "ownerId": "p_393d9f2e-bca2-4e81-85c6-5508303c5604",
+      "position": {
+        "x": 7.5,
+        "y": 22.5
+      },
+      "task": null,
+      "counts": {
+        "world": 1,
+        "identities": 1,
+        "command_receipts": 3,
+        "item_locations": 1,
+        "reward_events": 1,
+        "custody_events": 1,
+        "admin_audit": 0,
+        "schema_migrations": 1
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "syntheticOnly": true
+    },
+    {
+      "name": "accepted-moving",
+      "source": "frozen accepted1.1 D2DC production entry with fresh trusted move ACK; terminated before route completion",
+      "file": "accepted-moving.sqlite",
+      "sha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "userVersion": 1,
+      "stateVersion": 1,
+      "revision": 1013,
+      "gameMs": 1004000,
+      "playerId": "p_6c509883-f2b5-488e-8f3a-749e4a8d0884",
+      "itemId": "item_b5b3ce8c-f213-4743-bfa6-8f851c7eb006",
+      "ownerId": "p_6c509883-f2b5-488e-8f3a-749e4a8d0884",
+      "position": {
+        "x": 10.650000000000002,
+        "y": 1.5
+      },
+      "task": {
+        "dueGameMs": 1049200,
+        "id": "task_fb9b1d6b-2a9e-4b70-bc84-e2cf07f89cdc",
+        "kind": "move",
+        "route": [
+          {
+            "x": 10,
+            "y": 1
+          },
+          {
+            "x": 11,
+            "y": 1
+          },
+          {
+            "x": 12,
+            "y": 1
+          },
+          {
+            "x": 13,
+            "y": 1
+          },
+          {
+            "x": 14,
+            "y": 1
+          },
+          {
+            "x": 15,
+            "y": 1
+          },
+          {
+            "x": 16,
+            "y": 1
+          },
+          {
+            "x": 17,
+            "y": 1
+          },
+          {
+            "x": 18,
+            "y": 1
+          },
+          {
+            "x": 19,
+            "y": 1
+          },
+          {
+            "x": 20,
+            "y": 1
+          },
+          {
+            "x": 21,
+            "y": 1
+          },
+          {
+            "x": 22,
+            "y": 1
+          },
+          {
+            "x": 23,
+            "y": 1
+          },
+          {
+            "x": 24,
+            "y": 1
+          },
+          {
+            "x": 25,
+            "y": 1
+          },
+          {
+            "x": 26,
+            "y": 1
+          },
+          {
+            "x": 27,
+            "y": 1
+          },
+          {
+            "x": 28,
+            "y": 1
+          },
+          {
+            "x": 29,
+            "y": 1
+          },
+          {
+            "x": 30,
+            "y": 1
+          },
+          {
+            "x": 30,
+            "y": 2
+          },
+          {
+            "x": 30,
+            "y": 3
+          },
+          {
+            "x": 30,
+            "y": 4
+          },
+          {
+            "x": 30,
+            "y": 5
+          },
+          {
+            "x": 30,
+            "y": 6
+          },
+          {
+            "x": 30,
+            "y": 7
+          },
+          {
+            "x": 31,
+            "y": 7
+          },
+          {
+            "x": 32,
+            "y": 7
+          },
+          {
+            "x": 33,
+            "y": 7
+          },
+          {
+            "x": 34,
+            "y": 7
+          },
+          {
+            "x": 34,
+            "y": 8
+          },
+          {
+            "x": 34,
+            "y": 9
+          },
+          {
+            "x": 34,
+            "y": 10
+          },
+          {
+            "x": 34,
+            "y": 11
+          },
+          {
+            "x": 34,
+            "y": 12
+          },
+          {
+            "x": 34,
+            "y": 13
+          },
+          {
+            "x": 34,
+            "y": 14
+          },
+          {
+            "x": 34,
+            "y": 15
+          },
+          {
+            "x": 34,
+            "y": 16
+          },
+          {
+            "x": 34,
+            "y": 17
+          },
+          {
+            "x": 34,
+            "y": 18
+          },
+          {
+            "x": 34,
+            "y": 19
+          },
+          {
+            "x": 34,
+            "y": 20
+          },
+          {
+            "x": 34,
+            "y": 21
+          },
+          {
+            "x": 34,
+            "y": 22
+          }
+        ],
+        "segment": 0,
+        "segmentProgress": 0,
+        "segmentStart": {
+          "x": 10.650000000000002,
+          "y": 1.5
+        },
+        "startedGameMs": 1004000,
+        "targetCell": {
+          "x": 34,
+          "y": 22
+        },
+        "totalDistance": 45.150000000000006,
+        "travelled": 0
+      },
+      "counts": {
+        "world": 1,
+        "identities": 1,
+        "command_receipts": 8,
+        "item_locations": 1,
+        "reward_events": 1,
+        "custody_events": 1,
+        "admin_audit": 0,
+        "schema_migrations": 1
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "syntheticOnly": true
+    },
+    {
+      "name": "accepted-prejoin",
+      "source": "actual frozen accepted1.1 production help and NOT_JOINED receipts before any identity or hero registration",
+      "file": "accepted-prejoin.sqlite",
+      "sha256": "4a85bf85b427f9b7e84db928d53c656a44348cdc74ec8910d4af6d41358e520c",
+      "userVersion": 1,
+      "stateVersion": 1,
+      "revision": 3,
+      "gameMs": 0,
+      "playerId": null,
+      "itemId": null,
+      "ownerId": null,
+      "position": null,
+      "task": null,
+      "counts": {
+        "world": 1,
+        "identities": 0,
+        "command_receipts": 2,
+        "item_locations": 0,
+        "reward_events": 0,
+        "custody_events": 0,
+        "admin_audit": 0,
+        "schema_migrations": 1
+      },
+      "results": [
+        {
+          "commandId": "sim:previous-prejoin-help",
+          "result": {
+            "code": "HELP",
+            "commandId": "sim:previous-prejoin-help",
+            "message": "!старт — войти; !АБ23 — идти; !отмена — остановиться; !статус; !инвентарь; !актив; !пассив; !выйти. Управление доступно через личные сообщения Discord; сейчас работает локальный тестовый оператор.",
+            "ok": true,
+            "snapshotSeq": 23,
+            "snapshotSessionEpoch": "0cb3fdf7-39d9-42fa-9ba8-c350d3bf0e92"
+          }
+        },
+        {
+          "commandId": "sim:previous-prejoin-refusal",
+          "result": {
+            "code": "NOT_JOINED",
+            "commandId": "sim:previous-prejoin-refusal",
+            "message": "Сначала отправьте !старт.",
+            "ok": false,
+            "snapshotSeq": 24,
+            "snapshotSessionEpoch": "0cb3fdf7-39d9-42fa-9ba8-c350d3bf0e92"
+          }
+        }
+      ],
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "syntheticOnly": true
+    }
+  ],
+  "updatedAtUtc": "2026-10-12T23:05:09.525Z"
+}

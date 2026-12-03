@@ -1,0 +1,589 @@
+{
+  "preparedAtUtc": "2026-10-12T23:34:52.211Z",
+  "status": "PREPARED ONLY; NOT EXECUTED against1.2",
+  "serverSha256": "d2dc903f51369f24dbda107993c9d8bbfc89654d2133644aed9e018880e02e70",
+  "method": "node:sqlite backup of actual predecessor, one deliberate SQL/JSON fault per isolated copy, readonly comparison baseline after fault",
+  "fixtures": [
+    {
+      "id": "nested-position-private",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "nested-position-private.sqlite",
+      "fault": "Nested private field in actual fractional position",
+      "negativeSha256": "8393aaec2d6b8be7c9ef9aa38431851d6103d05e7c6082625f119946f818374f",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "e4b7e2d418eaf6a03e063ea65628afecc43cd3b5fecb11fe11c9fa4d550b3c0e"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "0f1ae8fa15c9f71e33ce1a27617e859a20c49defb02c6680780c5044f6ad6b7e"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "a9e2c0244e2005302426419c8e09fc52a7684a0a04135f08db1c3bd8de4ec767"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "872930973c18490f6e255a6e7fb0e8e3b684f0a7d4994771b0739360c1f9bd31"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "segment-start-null",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "segment-start-null.sqlite",
+      "fault": "Null movement segmentStart coordinate",
+      "negativeSha256": "b14289fa077c6d99daf97dd2a1b5955fb858b7d41383c8a9305e15e66ddbbe4a",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "3f4f54e275d2fddd0b7700f4a90819f9e6e47047a8d3af675b48eae0665c6c47"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "0f1ae8fa15c9f71e33ce1a27617e859a20c49defb02c6680780c5044f6ad6b7e"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "a9e2c0244e2005302426419c8e09fc52a7684a0a04135f08db1c3bd8de4ec767"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "872930973c18490f6e255a6e7fb0e8e3b684f0a7d4994771b0739360c1f9bd31"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "new-field-smuggling",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "new-field-smuggling.sqlite",
+      "fault": "Unknown new-game phase inserted into original v1 world",
+      "negativeSha256": "8e91bcc200728e88fdde1bd9077623159d9747ef4a2603a394be1d2c786830f4",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "4a94002397c29c8751556c74cfc960b93c4e9f0e8c4815a7db655956be53f8dd"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "0f1ae8fa15c9f71e33ce1a27617e859a20c49defb02c6680780c5044f6ad6b7e"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "a9e2c0244e2005302426419c8e09fc52a7684a0a04135f08db1c3bd8de4ec767"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "872930973c18490f6e255a6e7fb0e8e3b684f0a7d4994771b0739360c1f9bd31"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "receipt-private",
+      "sourceFixture": "accepted-prejoin",
+      "sourceSha256": "4a85bf85b427f9b7e84db928d53c656a44348cdc74ec8910d4af6d41358e520c",
+      "file": "receipt-private.sqlite",
+      "fault": "Extra private result field in legitimate prejoin receipt",
+      "negativeSha256": "aa64080ceef0f965a92ee11665cc9039c05309930aafe771fcda661c90c9df9d",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9d565231042c5d56749251b2ac76cb2eedb8b586674e6b61a90fb1513dd46f6e"
+          },
+          {
+            "name": "identities",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "command_receipts",
+            "count": 2,
+            "rowsSha256": "e4b0aeda3e0aa7582b4dc2a1d1e7f3482c9ea7296db63d223efff1c64ef9df06"
+          },
+          {
+            "name": "item_locations",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "reward_events",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "custody_events",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "4fd5809d21a7a59a66f03aa6ef36a5e209f01a44b489729cd0087a151d3bc7d6"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "receipt-hash",
+      "sourceFixture": "accepted-prejoin",
+      "sourceSha256": "4a85bf85b427f9b7e84db928d53c656a44348cdc74ec8910d4af6d41358e520c",
+      "file": "receipt-hash.sqlite",
+      "fault": "Malformed payloadHash in legitimate prejoin receipt",
+      "negativeSha256": "958eed17f023f15bab6f905198333fbfaa072ef01acf290f554a0bda2d3924e0",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9d565231042c5d56749251b2ac76cb2eedb8b586674e6b61a90fb1513dd46f6e"
+          },
+          {
+            "name": "identities",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "command_receipts",
+            "count": 2,
+            "rowsSha256": "2d7ea913219c4960e6dde5f0c2103d3b3162a060043b2e5468213334743cecfb"
+          },
+          {
+            "name": "item_locations",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "reward_events",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "custody_events",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "4fd5809d21a7a59a66f03aa6ef36a5e209f01a44b489729cd0087a151d3bc7d6"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "receipt-namespace",
+      "sourceFixture": "accepted-prejoin",
+      "sourceSha256": "4a85bf85b427f9b7e84db928d53c656a44348cdc74ec8910d4af6d41358e520c",
+      "file": "receipt-namespace.sqlite",
+      "fault": "Admin actor namespace on actual simulator prejoin receipt",
+      "negativeSha256": "b2d9ac2a4417215d7c97df0def543f78857fa15c8353bd50c21769954b0c0368",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9d565231042c5d56749251b2ac76cb2eedb8b586674e6b61a90fb1513dd46f6e"
+          },
+          {
+            "name": "identities",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "command_receipts",
+            "count": 2,
+            "rowsSha256": "5aa75d982f1ad3811cf154f0314cd6dfbd37f3417da56da7d0eb8f1982abaf52"
+          },
+          {
+            "name": "item_locations",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "reward_events",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "custody_events",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "4fd5809d21a7a59a66f03aa6ef36a5e209f01a44b489729cd0087a151d3bc7d6"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "location-index-disagreement",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "location-index-disagreement.sqlite",
+      "fault": "Indexed locationKind disagrees with immutable world/location JSON",
+      "negativeSha256": "af60472d0b40e632a9a3c39c0ad0b25dd225a4156996ca93394d4dab1f641d46",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9207867ad5b93fc442c08576d6fcd0a513299ea9bcde22d32b8049d9560b3493"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "f6f1ee161cea2ad12070218435aa9ff626b06d8d0d4d210dfc0f7d0014af7ae5"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "a9e2c0244e2005302426419c8e09fc52a7684a0a04135f08db1c3bd8de4ec767"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "872930973c18490f6e255a6e7fb0e8e3b684f0a7d4994771b0739360c1f9bd31"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "reward-index-disagreement",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "reward-index-disagreement.sqlite",
+      "fault": "Indexed waveId disagrees with preserved starter reward JSON",
+      "negativeSha256": "d630b806ab522375f7e722b4beb7bc525eeb07357430f10ef9d5f8165a2f27c6",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9207867ad5b93fc442c08576d6fcd0a513299ea9bcde22d32b8049d9560b3493"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "0f1ae8fa15c9f71e33ce1a27617e859a20c49defb02c6680780c5044f6ad6b7e"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "14c91bfd417335f479dd4b57e399e0a5f87ace37f58af13f82e3c48e0ff63141"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "872930973c18490f6e255a6e7fb0e8e3b684f0a7d4994771b0739360c1f9bd31"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "migration-checksum",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "migration-checksum.sqlite",
+      "fault": "Immutable original migration checksum altered",
+      "negativeSha256": "d2c8e7cd5d9b228d6b82a38a5f9f82099f33b0c4758d0d16d861026a82ab6a33",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 1,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9207867ad5b93fc442c08576d6fcd0a513299ea9bcde22d32b8049d9560b3493"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "0f1ae8fa15c9f71e33ce1a27617e859a20c49defb02c6680780c5044f6ad6b7e"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "a9e2c0244e2005302426419c8e09fc52a7684a0a04135f08db1c3bd8de4ec767"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "085509576fcc16618709a568244a40ae890988d9007d35497af78df3105ba1b8"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    },
+    {
+      "id": "newer-schema",
+      "sourceFixture": "accepted-moving",
+      "sourceSha256": "d7d8ba147305ee41f731fbb543d70f24b245be72a062fe00c2d6da819604f061",
+      "file": "newer-schema.sqlite",
+      "fault": "Future unsupported SQL schema version",
+      "negativeSha256": "a6dd0308138e578305f4446136a872fd87a9c00691ccfb4bd5e144c33fd3eb18",
+      "baselineAfterDeliberateCorruption": {
+        "userVersion": 999,
+        "tables": [
+          {
+            "name": "world",
+            "count": 1,
+            "rowsSha256": "9207867ad5b93fc442c08576d6fcd0a513299ea9bcde22d32b8049d9560b3493"
+          },
+          {
+            "name": "identities",
+            "count": 1,
+            "rowsSha256": "d3c02587ab377c17df4160ef3b18762db87e7fb5e1122fa0ce13339f04fbef1c"
+          },
+          {
+            "name": "command_receipts",
+            "count": 8,
+            "rowsSha256": "4977ad429f147c32d1bf31e846f3b986dcc1ef98e5d19c0caa72745e70c27da6"
+          },
+          {
+            "name": "item_locations",
+            "count": 1,
+            "rowsSha256": "0f1ae8fa15c9f71e33ce1a27617e859a20c49defb02c6680780c5044f6ad6b7e"
+          },
+          {
+            "name": "reward_events",
+            "count": 1,
+            "rowsSha256": "a9e2c0244e2005302426419c8e09fc52a7684a0a04135f08db1c3bd8de4ec767"
+          },
+          {
+            "name": "custody_events",
+            "count": 1,
+            "rowsSha256": "79eac7ffa257b661370d249df6acb8a0cfc18363e00c1522ec5b7f9c6b1f9d3e"
+          },
+          {
+            "name": "admin_audit",
+            "count": 0,
+            "rowsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "schema_migrations",
+            "count": 1,
+            "rowsSha256": "872930973c18490f6e255a6e7fb0e8e3b684f0a7d4994771b0739360c1f9bd31"
+          }
+        ],
+        "schemaSha256": "b03c6fa322649555a6706968c6f4d67afd971536751b7a63976900239ba8daf5"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "expectedCandidateResult": "startup refusal before any migration/data write; no public ready frame; all8 tables/version/schema remain unchanged",
+      "candidateExecution": "NOT RUN"
+    }
+  ],
+  "originalSourcesUnchanged": true
+}

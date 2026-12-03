@@ -1,0 +1,340 @@
+{
+ "version": 1,
+ "facing": "north",
+ "monsters": {
+  "banner-bearer": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "berserker": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "bog-slime": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "bone-knight": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "boss-colossus": {
+   "frame": 256,
+   "walk": {
+    "frames": 12,
+    "fps": 8.57
+   },
+   "attack": {
+    "frames": 12,
+    "hitFrame": 6
+   }
+  },
+  "boss-dragon": {
+   "frame": 256,
+   "walk": {
+    "frames": 12,
+    "fps": 8.57
+   },
+   "attack": {
+    "frames": 12,
+    "hitFrame": 6
+   }
+  },
+  "boss-hive-queen": {
+   "frame": 256,
+   "walk": {
+    "frames": 12,
+    "fps": 8.57
+   },
+   "attack": {
+    "frames": 12,
+    "hitFrame": 6
+   }
+  },
+  "boss-lich": {
+   "frame": 192,
+   "walk": {
+    "frames": 12,
+    "fps": 8.57
+   },
+   "attack": {
+    "frames": 12,
+    "hitFrame": 6
+   }
+  },
+  "boss-warlord": {
+   "frame": 192,
+   "walk": {
+    "frames": 12,
+    "fps": 8.57
+   },
+   "attack": {
+    "frames": 12,
+    "hitFrame": 6
+   }
+  },
+  "brood-mother": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "captain": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "drummer": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "earth-golem": {
+   "frame": 192,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "ember-imp": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "fog-wisp": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "gnat-swarm": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "high-shaman": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "lull-moth": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "moss-troll": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "ram": {
+   "frame": 192,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "rust-mite": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "sapper": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "shaman": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "shieldbearer": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "slimeling": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "spitter": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "spore-bloom": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "stone-beetle": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "wolf-rider": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  },
+  "wraith": {
+   "frame": 128,
+   "walk": {
+    "frames": 8,
+    "fps": 8.0
+   },
+   "attack": {
+    "frames": 10,
+    "hitFrame": 5
+   }
+  }
+ },
+ "portraits": {
+  "columns": 6,
+  "tile": 96
+ }
+}

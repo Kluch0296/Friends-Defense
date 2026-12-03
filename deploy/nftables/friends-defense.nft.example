@@ -1,0 +1,7 @@
+# Пример правила nftables для доступа к службе из внутренней сети (порт 8083).
+# Вставляйте правило в существующую цепочку input таблицы inet filter, а не создавайте новую таблицу.
+# Замените <iface> на внутренний сетевой интерфейс и адрес роутера на свой; 192.0.2.1 здесь — плейсхолдер документации.
+# Перед применением проверяйте синтаксис: nft -c -f <файл>.
+# add rule дописывает правило в конец цепочки. Если там стоит терминальный drop или reject, вставьте правило
+# перед ним: sudo nft -a list chain inet filter input, затем insert rule inet filter input position <handle> (см. network.md, раздел 1).
+add rule inet filter input iifname "<iface>" ip saddr 192.0.2.1/32 tcp dport 8083 accept

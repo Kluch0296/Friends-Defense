@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+coverage/
+playwright-report/
+test-results/
+*.log
+.discord-access.json
+discord-access.json
+/release/
+
+# heavy artist sources (1024 px sprites, 256 px PNG strips) and generated previews; runtime art is packed into public/art/enemies by tools/art/pack_enemy_anim.py
+/art-src/
+/tools/art/out/
+
+# Local development settings and planning
+/.agents/
+/.claude/
+/.codex/
+/.codex-worktrees/
+/_bmad/
+/_bmad-output/
+AGENTS.md
+CLAUDE.md
+
+# Local data and database sidecars
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+!/tests/fixtures/*/*.sqlite

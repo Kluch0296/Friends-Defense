@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#13241e">
+  <title>Как играть · Friends Defense</title>
+  <link rel="stylesheet" href="/help.css">
+  <script type="module" src="/help.js"></script>
+</head>
+<body class="is-loading">
+  <!-- Icons: inline SVG symbols (the CSP allows inline SVG markup; images come only from /art). -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6l-9-4Zm0 4.2 5 2.2V12c0 3-2.1 5.7-5 6.4-2.9-.7-5-3.4-5-6.4V8.4l5-2.2Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5v2h10V9H7Zm0 4v2h7v-2H7Z"/></symbol>
+    <symbol id="i-tent" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2 20h20L12 3Zm0 5.2 5.6 9.8H14l-2-4-2 4H6.4L12 8.2Z"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h3v2h2V3h4v2h2V3h3v6l-2 2v8h2v2H5v-2h2v-8L5 9V3Zm6 9v4h2v-4h-2Z"/></symbol>
+    <symbol id="i-pistol" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h15l2-2h2v4h-3l-1 2h-4l-1 6H8l1-6H3V8Z"/></symbol>
+    <symbol id="i-shotgun" viewBox="0 0 24 24"><path fill="currentColor" d="M1 9h16l3-2h3v4l-7 1-1 5h-4l1-4H1V9Z"/></symbol>
+    <symbol id="i-rifle" viewBox="0 0 24 24"><path fill="currentColor" d="M1 10h17l2-1h3v3h-6l-3 1-1 4H8l1-4H1v-3Z"/></symbol>
+    <symbol id="i-armor" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 6h2v3h3v2h-3v3h-2v-3H8v-2h3V8Z"/></symbol>
+    <symbol id="i-medkit" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6v3h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5V3Zm2 2v1h2V5h-2Zm0 5v3H8v2h3v3h2v-3h3v-2h-3v-3h-2Z"/></symbol>
+    <symbol id="i-ration" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v3H7V3Zm-2 5h14l-1 13H6L5 8Zm4 4v2h6v-2H9Z"/></symbol>
+    <symbol id="i-item" viewBox="0 0 24 24"><path fill="currentColor" d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2h4l-1 15H5L4 6h4Zm2 0h4V4h-4v2Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <a class="brand" href="/"><svg width="22" height="22" aria-hidden="true"><use href="#i-shield"/></svg><span>Friends Defense</span></a>
+    <span class="top-title">Как играть</span>
+    <a id="back-link" class="btn back" href="/"><span aria-hidden="true">←</span> <span class="label">К карте</span></a>
+  </header>
+  <nav id="toc" class="toc" aria-label="Разделы справки">
+    <a href="#start">Быстрый старт</a><a href="#cycle">Цикл волны</a><a href="#commands">Команды</a><a href="#coords">Координаты</a><a href="#shop">Магазин</a><a href="#wounds">Ранения</a><a href="#roles">Роли и навыки</a><a href="#faq">Вопросы</a>
+  </nav>
+
+  <main id="main" class="page">
+    <div id="help-error" class="alert" role="alert" hidden>
+      <p><b>Справка с цифрами сейчас недоступна.</b> Отправьте боту <code>!помощь</code> и <code>!магазин</code> в личных сообщениях — там те же цены и время.</p>
+      <button id="help-retry" class="btn" type="button">Повторить</button>
+    </div>
+
+    <section id="start">
+      <h1>Как играть</h1>
+      <p class="lead">Friends Defense — кооперативная оборона заставы. Играете вы командами Discord-боту в личных сообщениях или кнопками на сайте после входа через Discord. Сайт показывает карту и всё, что происходит.</p>
+      <ol class="steps3">
+        <li class="step"><span class="step-ic"><svg width="26" height="26" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Напишите боту <code>!старт</code></b><p>В личные сообщения. Герой появится в лесном лагере с запасом: монеты <b data-field="starter.coins"></b>, руда <b data-field="starter.ore"></b>, аптечки <b data-field="starter.medkits"></b>, здоровье <b data-field="starter.hp"></b> HP.</p></li>
+        <li class="step"><span class="step-ic"><svg width="26" height="26" aria-hidden="true"><use href="#i-tent"/></svg></span><b>Готовьтесь в лагере</b><p><code>!тир</code>, <code>!выносливость</code>, <code>!медицина</code> — навыки; <code>!руда</code> — заработок; <code>!купить id</code> — снаряжение.</p></li>
+        <li class="step"><span class="step-ic"><svg width="26" height="26" aria-hidden="true"><use href="#i-tower"/></svg></span><b>Защищайте заставу</b><p>На поле стройте башни (<code>!мороз К13</code>), потом держите стену и ядро вместе с отрядом.</p></li>
+      </ol>
+      <p class="actions"><a class="btn primary" href="/">Открыть карту</a> <a class="btn" href="#commands">Команды ↓</a></p>
+    </section>
+
+    <section id="cycle">
+      <h2>Цикл волны</h2>
+      <p class="lead">Каждая волна проходит четыре этапа. Буквы П, С, Ш, О — те же, что в таблице команд бота.</p>
+      <div id="cycle-list" class="cycle" data-list></div>
+      <div class="outcomes">
+        <p class="outcome win"><b>Победа.</b> <span data-field="outcomes.victory"></span></p>
+        <p class="outcome loss"><b>Поражение.</b> <span data-field="outcomes.defeat"></span></p>
+      </div>
+      <h3>Кто нападает</h3>
+      <div id="enemy-list" class="enemies" data-list></div>
+    </section>
+
+    <section id="commands">
+      <h2>Команды</h2>
+      <p class="lead">Отправляйте боту в личные сообщения. Цены, время и фазы — те же, что в <code>!помощь</code>.</p>
+      <div class="table-wrap">
+        <table class="table cmds">
+          <thead><tr><th scope="col">Команда</th><th scope="col" class="num">Цена</th><th scope="col" class="num">Время</th><th scope="col">Фазы</th></tr></thead>
+          <tbody id="command-rows" data-list></tbody>
+        </table>
+      </div>
+      <p class="legend rich" data-field="legend" data-rich></p>
+      <p class="legend rich" data-field="reviveNote" data-rich></p>
+      <details class="more">
+        <summary>Все команды бота, slash-команды и заметки к таблице</summary>
+        <ul id="syntax-lines" class="syntax" data-list></ul>
+        <dl id="command-notes" class="notes" data-list></dl>
+      </details>
+    </section>
+
+    <section id="coords">
+      <h2>Координаты</h2>
+      <p class="lead">Столбец — буква кириллицы (А…Я, потом АА, АБ…), строка — число. <code>!К23</code> — идти в клетку К23. Карта — <b data-field="map.width"></b> × <b data-field="map.height"></b> клеток.</p>
+      <div class="figure">
+        <svg class="coords" viewBox="0 0 560 210" role="img" aria-label="Клетка К23: столбец К, строка 23">
+          <g class="svg-label">
+            <text x="118" y="26">И</text><text x="178" y="26">Й</text><text class="svg-accent" x="238" y="26">К</text><text x="298" y="26">Л</text><text x="358" y="26">М</text>
+            <text x="44" y="76">22</text><text class="svg-accent" x="44" y="136">23</text><text x="44" y="196">24</text>
+          </g>
+          <rect class="svg-surface" x="90" y="40" width="300" height="168"/>
+          <path class="svg-grid" d="M150 40v168M210 40v168M270 40v168M330 40v168M90 100h300M90 160h300"/>
+          <rect class="svg-pick" x="211" y="101" width="58" height="58"/>
+          <text class="svg-big" x="414" y="118">!К23</text>
+          <text class="svg-label" x="414" y="146">столбец К · строка 23</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2>Магазин</h2>
+      <p class="lead rich" data-field="shop.buyLine" data-rich></p>
+      <div id="shop-items" class="grid2" data-list></div>
+      <p class="legend" data-field="shop.legend"></p>
+      <ul id="shop-unlocks" class="plain" data-list></ul>
+      <h3>Оружие</h3>
+      <div class="table-wrap"><table class="table rt"><thead><tr><th scope="col">Оружие</th><th scope="col" class="num">Урон</th><th scope="col" class="num">Цели</th><th scope="col" class="num">Дальность, кл.</th><th scope="col" class="num">Интервал</th></tr></thead><tbody id="weapon-rows" data-list></tbody></table></div>
+      <h3>Башни поля TD</h3>
+      <div class="table-wrap"><table class="table rt"><thead><tr id="tower-head"><th scope="col">Башня</th><th scope="col">ID</th><th scope="col" class="num">Цена</th></tr></thead><tbody id="tower-rows" data-list></tbody></table></div>
+      <p class="legend" data-field="shop.towerNote"></p>
+      <p><b>Шипы и ловушка.</b> Команды <code>!шипы К13</code> и <code>!ловушка К13</code> работают на свободных строительных клетках и прямо на дороге маршрута между входом и выходом. Монстры продолжают идти по клетке с защитой.</p>
+      <p><b>Улучшения ловушки.</b> Попадание замедляет цель вдвое на 1,5 игровой секунды. Со 2-го уровня ловушка также замедляет всех врагов в своём радиусе. На 3-м уровне каждое попадание по выжившей цели продлевает поджог и замедление от других башен на 2 игровые секунды.</p>
+      <h3>Укрепления заставы</h3>
+      <div class="table-wrap"><table class="table rt"><thead><tr><th scope="col"><span class="sr-only">Рисунок</span></th><th scope="col">Укрепление</th><th scope="col">ID</th><th scope="col" class="num">Цена</th><th scope="col" class="num">Стройка</th><th scope="col">Свойства</th></tr></thead><tbody id="fort-rows" data-list></tbody></table></div>
+      <p class="legend" data-field="shop.fortNote"></p>
+    </section>
+
+    <section id="wounds">
+      <h2>Ранения и госпиталь</h2>
+      <p class="lead">Раненый герой не действует, но его можно поднять, пока не истёк таймер.</p>
+      <div class="figure scroll-x">
+        <svg class="flow" viewBox="0 0 720 176" role="img" aria-label="Ранен; время на помощь; помощь союзника рядом с аптечкой возвращает в строй; иначе госпиталь">
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="svg-arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
+          <rect class="svg-box danger" x="10" y="56" width="130" height="62" rx="10"/>
+          <text class="svg-title" x="75" y="82">Ранен</text>
+          <text class="svg-sub" x="75" y="102"><tspan data-field="injury.bleedSeconds"></tspan> с игры</text>
+          <path class="svg-arrow" d="M140 87h60" marker-end="url(#arrow)"/>
+          <rect class="svg-box ok" x="205" y="12" width="220" height="64" rx="10"/>
+          <text class="svg-title" x="315" y="38">!помочь · аптечки: <tspan data-field="injury.medkits"></tspan></text>
+          <text class="svg-sub" x="315" y="59"><tspan data-field="injury.reviveSeconds"></tspan> с (медик <tspan data-field="injury.medicReviveSeconds"></tspan> с) · ≤ <tspan data-field="injury.maxRevivesPerWave"></tspan> за волну</text>
+          <rect class="svg-box warn" x="205" y="100" width="220" height="64" rx="10"/>
+          <text class="svg-title" x="315" y="126">Никто не успел</text>
+          <text class="svg-sub" x="315" y="147">сумка со снаряжением остаётся</text>
+          <path class="svg-arrow" d="M425 44h70M425 132h70" marker-end="url(#arrow)"/>
+          <rect class="svg-box ok soft" x="500" y="12" width="210" height="64" rx="10"/>
+          <text class="svg-title ok" x="605" y="38">Снова в строю</text>
+          <text class="svg-sub" x="605" y="59">с <tspan data-field="injury.restoredHpPercent"></tspan>% HP</text>
+          <rect class="svg-box danger soft" x="500" y="100" width="210" height="64" rx="10"/>
+          <text class="svg-title danger" x="605" y="126">Госпиталь</text>
+          <text class="svg-sub" x="605" y="147"><tspan data-field="injury.hospitalMinutes"></tspan> мин реального времени*</text>
+        </svg>
+      </div>
+      <!-- The same flow as a vertical list for phones (the diagram above is shown on wider screens). -->
+      <ol class="flow-list">
+        <li class="danger"><b>Ранен</b><span>на помощь есть <b data-field="injury.bleedSeconds"></b> с игры</span></li>
+        <li class="ok"><b><code>!помочь</code> ближайшему раненому</b><span>аптечки: <b data-field="injury.medkits"></b> · <b data-field="injury.reviveSeconds"></b> с (медик <b data-field="injury.medicReviveSeconds"></b> с) · не больше <b data-field="injury.maxRevivesPerWave"></b> раз за волну → снова в строю с <b data-field="injury.restoredHpPercent"></b>% HP</span></li>
+        <li class="warn"><b>Никто не успел</b><span>сумка со снаряжением остаётся на поле → госпиталь на <b data-field="injury.hospitalMinutes"></b> мин реального времени*</span></li>
+      </ol>
+      <p class="legend">* Срок госпиталя по умолчанию; администратор может его изменить. Таймер ранения — игровое время (стоит на паузе), госпиталь — реальное (идёт и на паузе). По команде <code>!подобрать</code> герой сам идёт к ближайшей сумке, которую может унести. Укажите клетку для выбора цели. Владелец вещей сохраняется.</p>
+    </section>
+
+    <section id="roles">
+      <h2>Роли и навыки</h2>
+      <p class="lead">Роль задаёт, что герой делает сам в обороне заставы. Сменить её можно в любой фазе живым развёрнутым героем; текущая задача при этом отменяется.</p>
+      <div id="role-list" class="grid3" data-list></div>
+      <h3>Навыки</h3>
+      <p class="legend">Ранги навыков дают тренировки на станциях лагеря (что они дают — в столбце «Команда» выше). Предел навыка — <b data-field="rules.rankCap"></b> рангов, предел уровня — <b data-field="rules.levelCap"></b>; новый уровень — каждые <b data-field="rules.xpPerLevel"></b> XP × текущий уровень.</p>
+      <div id="skill-list" class="grid3" data-list></div>
+      <h3>Открытия</h3>
+      <ul id="unlock-list" class="chips" data-list></ul>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Вопросы</h2>
+      <details open><summary>Почему бот отказывает?</summary><p>Чаще всего — не та фаза (буквы П/С/Ш/О в таблице), герой ранен или в госпитале, не хватает ресурсов или нужно стоять рядом с целью. Бот пишет причину; задача и ресурсы при отказе сохраняются.</p></details>
+      <details><summary>Что значит «пассивный»?</summary><p>Без действий в мире (ход, стройка, ремонт, лечение, подъём снаряжения) <b data-field="rules.inactiveMinutes"></b> мин герой становится пассивным; <code>!статус</code> и другие справочные команды, а также приказы лагеря активность не продлевают. Любое такое действие возвращает активность. Тренировка и добыча идут в 4 раза быстрее только у активного героя, который внёс вклад в прошлую волну, и не больше 7 часов игрового времени в сутки. В обороне заставы пассивный всё равно сражается.</p></details>
+      <details><summary>Сколько героев в отряде?</summary><p>До <b data-field="rules.maxJoined"></b> героев одновременно. Если отряд заполнен, вступающий из белого списка может занять место героя, который дольше всех в пассивном режиме среди тех, у кого известно время перехода. Герой, освободивший место, сохраняет профиль и может вернуться.</p></details>
+      <details><summary>Можно управлять с сайта?</summary><p>Да. Войдите через Discord кнопкой в правом верхнем углу главной страницы. Действия доступны справа (карточка героя, «Сейчас можно», карточка выбранной клетки или объекта) и в меню на самой карте: правый клик по клетке (на телефоне — долгое нажатие) открывает действия у курсора. Поле для любой команды бота — в меню ☰ «Команда текстом и выход». Герой тот же, что в личных сообщениях, и бот продолжает работать.</p></details>
+      <details><summary>Как построить много башен или укреплений сразу?</summary><p>Выберите «Массовая постройка» в меню правой кнопки по клетке (на этапах TD она есть и в списке «Сейчас можно»). Выберите башню или укрепление и нажимайте клетки на карте: Shift+клик или «Рамкой» — прямоугольник. Повторный клик снимает клетку. Отмеченные клетки на карте пронумерованы. «Построить (N)» отправляет до 64 клеток: герой строит их по очереди, начиная с ближайшей, пока хватает ресурсов. <code>!отмена</code> останавливает очередь.</p></details>
+      <details><summary>Сколько команд можно отправлять?</summary><p>До <b data-field="rules.inputsPerSecond"></b> в секунду, всплеск до <b data-field="rules.burst"></b>, длина команды до <b data-field="rules.commandLength"></b> символов.</p></details>
+    </section>
+  </main>
+  <footer class="foot"><a href="/">← К карте</a> · Цифры берутся из настроек игры, как в ответах бота. · <a href="/sounds/credits.txt">Авторы звуков</a></footer>
+</body>
+</html>

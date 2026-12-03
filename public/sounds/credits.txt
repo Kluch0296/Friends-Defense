@@ -1,0 +1,129 @@
+Friends Defense — audio recording credits
+Adapted from the Freesound HQ previews. Each file is an edited excerpt,
+converted to mono, level-matched and encoded as MP3.
+
+shot-pistol.mp3 — "9mm pistol shot" by michorvath
+https://freesound.org/people/michorvath/sounds/427592/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+shot-shotgun.mp3 — "Distant shotgun 1.wav" by moosegravy
+https://freesound.org/people/moosegravy/sounds/431822/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+shot-automatic.mp3 — "Rifle Gun Shot AK47. close recording in a shooting range." by felix.blume
+https://freesound.org/people/felix.blume/sounds/136399/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+shot-machinegun.mp3 — "short burst from a light machine gun" by barryshamir
+https://freesound.org/people/barryshamir/sounds/834247/
+https://creativecommons.org/publicdomain/zero/1.0/
+Excerpt: 0:00.600 to 0:01.600.
+
+shot-rifle.mp3 — "Semi-Auto Rifle Shot (Open Field/Mixed)" by EvanBoyerman
+https://freesound.org/people/EvanBoyerman/sounds/378204/
+https://creativecommons.org/licenses/by/3.0/
+
+shot-heavy.mp3 — "Sniper Shot" by LeMudCrab
+https://freesound.org/people/LeMudCrab/sounds/163460/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+shot-railgun.mp3 — "Taser/High Voltage discharge" by The_Chemical_Workshop
+https://freesound.org/people/The_Chemical_Workshop/sounds/403252/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+tower-frost.mp3 — "ice cracking" by getwecked
+https://freesound.org/people/getwecked/sounds/764657/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+tower-fire.mp3 — "Torch_Swinging Quickly 1.wav" by kev_durr
+https://freesound.org/people/kev_durr/sounds/426206/
+https://creativecommons.org/licenses/by/4.0/
+
+tower-trap.mp3 — "Snap Trap.wav" by bsmacbride
+https://freesound.org/people/bsmacbride/sounds/108524/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+tower-ballista.mp3 — "Crossbow Shot" by LeMudCrab
+https://freesound.org/people/LeMudCrab/sounds/163453/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+tower-mortar.mp3 — "Sharp Explosion 4 (of 5)" by Rudmer_Rotteveel
+https://freesound.org/people/Rudmer_Rotteveel/sounds/336011/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+melee-blade.mp3 — "Slash" by qubodup
+https://freesound.org/people/qubodup/sounds/442903/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+melee-heavy-blade.mp3 — "Wood - Chopping 1" by ldezem
+https://freesound.org/people/ldezem/sounds/386223/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+melee-blunt.mp3 — "Punch" by danlucaz
+https://freesound.org/people/danlucaz/sounds/517744/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+melee-heavy-blunt.mp3 — "custom_heavy_punch_kick_thud_impact_sound_10022025" by Artninja
+https://freesound.org/people/Artninja/sounds/828412/
+https://creativecommons.org/licenses/by/4.0/
+Original mix also uses these CC0 recordings:
+Paper Impacts and Paper-covered Cardboard Impacts by HECKFRICKER
+https://freesound.org/s/625305/  https://freesound.org/s/625306/
+210415 Punching bag, foley, ms.wav by TRP — https://freesound.org/s/616953/
+
+melee-spear.mp3 — "Whoosh #1" by Kinoton
+https://freesound.org/people/Kinoton/sounds/427823/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+enemy-hit-wall.mp3 — "Stone on Stone Hit" by xtra1
+https://freesound.org/people/xtra1/sounds/858891/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+enemy-hit-barricade.mp3 — "Wood impact 1.wav" by deleted_user_2104797
+https://freesound.org/people/deleted_user_2104797/sounds/325267/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+enemy-hit-sentry.mp3 — "Anvil" by MrAuralization
+https://freesound.org/people/MrAuralization/sounds/274846/
+https://creativecommons.org/licenses/by/4.0/
+
+enemy-hit-core.mp3 — "Black Gong" by sleepCircle
+https://freesound.org/people/sleepCircle/sounds/473523/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+enemy-kill.mp3 — "Monster Death Noises" by EwanPenman11
+https://freesound.org/people/EwanPenman11/sounds/671190/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+hero-wound.mp3 — "Short Male Pain Grunts" by unfa
+https://freesound.org/people/unfa/sounds/610991/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+heal.mp3 — "Chime Ball Pendant Sparkle Shakes Short 01" by loganzsound
+https://freesound.org/people/loganzsound/sounds/873724/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+revive.mp3 — "Xylophone crystal chimes" by lori.mortimer
+https://freesound.org/people/lori.mortimer/sounds/707618/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+bag-drop.mp3 — "Backpack Drop" by Timmeh515
+https://freesound.org/people/Timmeh515/sounds/413278/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+bag-pickup.mp3 — "backpack rustling sounds" by breadparticles
+https://freesound.org/people/breadparticles/sounds/657832/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+gear-return.mp3 — "backpack rustling sounds" by breadparticles
+https://freesound.org/people/breadparticles/sounds/657832/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+work-hammer.mp3 — "JM_TOOLS_Hammer 01 - Nail in Wood - In a Room.wav" by Julien_Matthey
+https://freesound.org/people/Julien_Matthey/sounds/118341/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+work-repair.mp3 — "Single_Ratchet-02.wav" by CallFlan
+https://freesound.org/people/CallFlan/sounds/495236/
+https://creativecommons.org/publicdomain/zero/1.0/
+Five rapid repeats of the recorded click for repair and dismantling.

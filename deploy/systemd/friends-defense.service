@@ -1,0 +1,47 @@
+# Служба Friends Defense (системный юнит). Проверено на systemd 261, postmarketOS/Alpine aarch64; значения лимитов из квитанции нагрузки хоста.
+[Unit]
+Description=Friends Defense
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+# Служба работает от отдельного пользователя без входа в оболочку.
+Type=simple
+User=friends-defense
+Group=friends-defense
+WorkingDirectory=/opt/friends-defense/current
+# Переменные службы берутся только из этого файла (владелец root, группа friends-defense, права 0640).
+EnvironmentFile=/etc/friends-defense/friends-defense.env
+# Режим --service-env: переменные берутся из EnvironmentFile, а не из файла, выбранного аргументом.
+# --max-semi-space-size=16 ограничивает молодое поколение V8: замер 8.4 на хосте (250 врагов, 25 мин) дал пик RSS 171 против 275 МиБ, ack p95 одинаковый.
+# --discord-register-timeout-ms=60000: слэш-команды регистрируются по одной, и ожидание лимита Discord на хосте длиннее 5 с по умолчанию (2026-11-16: регистрация падала с failed).
+ExecStart=/usr/bin/node --max-semi-space-size=16 /opt/friends-defense/current/dist/main.js --service-env --discord-access-file=/etc/friends-defense/discord-access.json --discord-register-timeout-ms=60000
+Restart=on-failure
+RestartSec=5
+# SIGTERM запускает мягкую остановку: закрытие Discord, симулятора и HTTP, код выхода 0.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+# Лимиты памяти, задач и дескрипторов откалиброваны по квитанции нагрузки целевого хоста (пик 284 МиБ, 7 потоков, 81 дескриптор); см. docs/ops/load-and-drills.md §6.
+MemoryHigh=448M
+MemoryMax=576M
+TasksMax=32
+LimitNOFILE=1024
+# MemoryDenyWriteExecute не ставить: V8 использует JIT.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+# Запись разрешена только в каталог данных.
+ReadWritePaths=/var/lib/friends-defense
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

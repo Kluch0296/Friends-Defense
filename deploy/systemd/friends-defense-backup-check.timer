@@ -1,0 +1,11 @@
+# Ежедневная проверка копий (таймер для friends-defense-backup-check.service).
+[Unit]
+Description=Friends Defense: ежедневная проверка копий
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "project": "Friends Defense",
+  "generatedAt": "2026-10-11",
+  "camera": "strict-90-degree-orthographic-overhead",
+  "provenance": {
+    "method": "built-in image_gen",
+    "taxonomy": "stylized-concept",
+    "referenceImages": [],
+    "thirdPartySources": [],
+    "license": {
+      "classification": "original-project-generated",
+      "sourceLicense": "not-applicable-no-third-party-input",
+      "publicLicenseAssigned": false,
+      "usage": "Generated for this project using the built-in image tool; provider/account terms apply. No third-party stock license or public-license release is asserted."
+    }
+  },
+  "atlas": {
+    "url": "/art/friends-defense-atlas.png",
+    "file": "friends-defense-atlas.png",
+    "nativeWidth": 1254,
+    "nativeHeight": 1254,
+    "requestedWidth": 2048,
+    "requestedHeight": 2048,
+    "columns": 4,
+    "rows": 4,
+    "logicalCellWidth": 313.5,
+    "logicalCellHeight": 313.5,
+    "pixelCropPolicy": "Use explicit sourceRect values; integer boundaries alternate 313/314px and do not assume a uniform integer cell.",
+    "format": "PNG RGBA",
+    "transparentBackground": true,
+    "sha256": "8be8435f240d5854e7e88a487db07893ceaafd3dc3cce112bec477f99a837505",
+    "alphaEvidence": {
+      "fullyTransparentPixels": 897826,
+      "fullyOpaquePixels": 1362,
+      "partialAlphaPixels": 673328,
+      "contentThreshold": 16,
+      "boundaryMaximumAlpha": 1,
+      "allSpriteBoundariesHaveZeroOccupiedPixels": true
+    },
+    "sprites": {
+      "hero": {
+        "index": 0,
+        "row": 0,
+        "column": 0,
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 314,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 61,
+          "y": 35,
+          "width": 205,
+          "height": 247
+        },
+        "minimumClearMarginPxAtAlphaOver16": 32,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "medic": {
+        "index": 1,
+        "row": 0,
+        "column": 1,
+        "sourceRect": {
+          "x": 314,
+          "y": 0,
+          "width": 313,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 388,
+          "y": 85,
+          "width": 175,
+          "height": 191
+        },
+        "minimumClearMarginPxAtAlphaOver16": 38,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "runner": {
+        "index": 2,
+        "row": 0,
+        "column": 2,
+        "sourceRect": {
+          "x": 627,
+          "y": 0,
+          "width": 313,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 720,
+          "y": 56,
+          "width": 123,
+          "height": 246
+        },
+        "minimumClearMarginPxAtAlphaOver16": 12,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "brute": {
+        "index": 3,
+        "row": 0,
+        "column": 3,
+        "sourceRect": {
+          "x": 940,
+          "y": 0,
+          "width": 314,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 945,
+          "y": 56,
+          "width": 285,
+          "height": 230
+        },
+        "minimumClearMarginPxAtAlphaOver16": 5,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 0
+      },
+      "armored": {
+        "index": 4,
+        "row": 1,
+        "column": 0,
+        "sourceRect": {
+          "x": 0,
+          "y": 314,
+          "width": 314,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 44,
+          "y": 338,
+          "width": 230,
+          "height": 267
+        },
+        "minimumClearMarginPxAtAlphaOver16": 22,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "frost": {
+        "index": 5,
+        "row": 1,
+        "column": 1,
+        "sourceRect": {
+          "x": 314,
+          "y": 314,
+          "width": 313,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 355,
+          "y": 356,
+          "width": 234,
+          "height": 237
+        },
+        "minimumClearMarginPxAtAlphaOver16": 34,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "fire": {
+        "index": 6,
+        "row": 1,
+        "column": 2,
+        "sourceRect": {
+          "x": 627,
+          "y": 314,
+          "width": 313,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 670,
+          "y": 357,
+          "width": 227,
+          "height": 238
+        },
+        "minimumClearMarginPxAtAlphaOver16": 32,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "machine": {
+        "index": 7,
+        "row": 1,
+        "column": 3,
+        "sourceRect": {
+          "x": 940,
+          "y": 314,
+          "width": 314,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 982,
+          "y": 333,
+          "width": 227,
+          "height": 261
+        },
+        "minimumClearMarginPxAtAlphaOver16": 19,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 0
+      },
+      "spikes": {
+        "index": 8,
+        "row": 2,
+        "column": 0,
+        "sourceRect": {
+          "x": 0,
+          "y": 627,
+          "width": 314,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 41,
+          "y": 674,
+          "width": 240,
+          "height": 210
+        },
+        "minimumClearMarginPxAtAlphaOver16": 33,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "core": {
+        "index": 9,
+        "row": 2,
+        "column": 1,
+        "sourceRect": {
+          "x": 314,
+          "y": 627,
+          "width": 313,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 345,
+          "y": 652,
+          "width": 249,
+          "height": 245
+        },
+        "minimumClearMarginPxAtAlphaOver16": 25,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "wall": {
+        "index": 10,
+        "row": 2,
+        "column": 2,
+        "sourceRect": {
+          "x": 627,
+          "y": 627,
+          "width": 313,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 631,
+          "y": 701,
+          "width": 304,
+          "height": 164
+        },
+        "minimumClearMarginPxAtAlphaOver16": 4,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "camp": {
+        "index": 11,
+        "row": 2,
+        "column": 3,
+        "sourceRect": {
+          "x": 940,
+          "y": 627,
+          "width": 314,
+          "height": 313
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 969,
+          "y": 663,
+          "width": 252,
+          "height": 222
+        },
+        "minimumClearMarginPxAtAlphaOver16": 29,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "mine": {
+        "index": 12,
+        "row": 3,
+        "column": 0,
+        "sourceRect": {
+          "x": 0,
+          "y": 940,
+          "width": 314,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 44,
+          "y": 965,
+          "width": 246,
+          "height": 238
+        },
+        "minimumClearMarginPxAtAlphaOver16": 24,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "range": {
+        "index": 13,
+        "row": 3,
+        "column": 1,
+        "sourceRect": {
+          "x": 314,
+          "y": 940,
+          "width": 313,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 342,
+          "y": 953,
+          "width": 255,
+          "height": 249
+        },
+        "minimumClearMarginPxAtAlphaOver16": 13,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      },
+      "hospital": {
+        "index": 14,
+        "row": 3,
+        "column": 2,
+        "sourceRect": {
+          "x": 627,
+          "y": 940,
+          "width": 313,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 646,
+          "y": 958,
+          "width": 277,
+          "height": 244
+        },
+        "minimumClearMarginPxAtAlphaOver16": 17,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 0
+      },
+      "bag": {
+        "index": 15,
+        "row": 3,
+        "column": 3,
+        "sourceRect": {
+          "x": 940,
+          "y": 940,
+          "width": 314,
+          "height": 314
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "contentRect": {
+          "x": 998,
+          "y": 1003,
+          "width": 184,
+          "height": 166
+        },
+        "minimumClearMarginPxAtAlphaOver16": 58,
+        "occupiedBoundaryPixelsAtAlphaOver16": 0,
+        "maxBoundaryAlpha": 1
+      }
+    }
+  },
+  "terrain": {
+    "url": "/art/friends-defense-terrain.png",
+    "file": "friends-defense-terrain.png",
+    "nativeWidth": 1254,
+    "nativeHeight": 1254,
+    "requestedWidth": 2048,
+    "requestedHeight": 2048,
+    "columns": 2,
+    "rows": 2,
+    "cellWidth": 627,
+    "cellHeight": 627,
+    "format": "PNG RGB",
+    "transparentBackground": false,
+    "sha256": "9e9b132123f7b7ad2950645267bc484a669d1705aaa70d3989b57253fde60309",
+    "alphaEvidence": {
+      "opaquePixels": 1572516,
+      "transparentPixels": 0
+    },
+    "tiling": {
+      "intended": "independent seamless material tiles",
+      "pixelIdenticalOppositeEdges": false,
+      "acceptance": "Material separation and overhead texture visually accepted. Repeat appearance must be checked at game-map scale; no blanket perfect-seamless assertion.",
+      "optionalRendererTreatment": "If grid seams are visible, use subtle material-edge feathering while retaining generated texture."
+    },
+    "tiles": {
+      "grass": {
+        "index": 0,
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 627,
+          "height": 627
+        },
+        "seamMetrics": {
+          "edgeMeanAbsoluteRGBDifferenceX": 10.766,
+          "edgeMeanAbsoluteRGBDifferenceY": 10.808,
+          "interiorAdjacentMeanAbsoluteRGBDifference": 6.729
+        }
+      },
+      "earth": {
+        "index": 1,
+        "sourceRect": {
+          "x": 627,
+          "y": 0,
+          "width": 627,
+          "height": 627
+        },
+        "seamMetrics": {
+          "edgeMeanAbsoluteRGBDifferenceX": 9.568,
+          "edgeMeanAbsoluteRGBDifferenceY": 15.074,
+          "interiorAdjacentMeanAbsoluteRGBDifference": 5.967
+        }
+      },
+      "path": {
+        "index": 2,
+        "sourceRect": {
+          "x": 0,
+          "y": 627,
+          "width": 627,
+          "height": 627
+        },
+        "seamMetrics": {
+          "edgeMeanAbsoluteRGBDifferenceX": 10.037,
+          "edgeMeanAbsoluteRGBDifferenceY": 10.424,
+          "interiorAdjacentMeanAbsoluteRGBDifference": 4.693
+        }
+      },
+      "water": {
+        "index": 3,
+        "sourceRect": {
+          "x": 627,
+          "y": 627,
+          "width": 627,
+          "height": 627
+        },
+        "seamMetrics": {
+          "edgeMeanAbsoluteRGBDifferenceX": 8.742,
+          "edgeMeanAbsoluteRGBDifferenceY": 9.021,
+          "interiorAdjacentMeanAbsoluteRGBDifference": 1.358
+        }
+      }
+    }
+  },
+  "extraSprites": {
+    "tower-trap": {
+      "url": "/art/towers/trap.webp?v=oil",
+      "nativeWidth": 256,
+      "nativeHeight": 256
+    },
+    "tower-ballista": {
+      "url": "/art/towers/ballista.webp",
+      "nativeWidth": 256,
+      "nativeHeight": 256
+    },
+    "tower-mortar": {
+      "url": "/art/towers/mortar.webp",
+      "nativeWidth": 256,
+      "nativeHeight": 256
+    },
+    "tower-arc": {
+      "url": "/art/towers/arc.webp",
+      "nativeWidth": 256,
+      "nativeHeight": 256
+    },
+    "tower-beacon": {
+      "url": "/art/towers/beacon.webp",
+      "nativeWidth": 256,
+      "nativeHeight": 256
+    },
+    "watchtower": {
+      "url": "/art/watchtower.png",
+      "nativeWidth": 320,
+      "nativeHeight": 320
+    }
+  },
+  "visualValidation": {
+    "performed": [
+      "Designer viewed both actual generated outputs",
+      "Supervisor viewed both copied PNGs",
+      "16 requested roles and 4 material tiles present",
+      "Strict overhead camera accepted",
+      "True atlas alpha verified",
+      "No occupied sprite crop boundary pixels above alpha16",
+      "Terrain opaque verified",
+      "File hashes recorded"
+    ],
+    "pending": [
+      "Runtime sprite crop visual QA",
+      "Texture repeat appearance at actual map-cell scale",
+      "Low zoom injury and bag markers",
+      "Desktop/mobile shared renderer integration",
+      "Reduced motion effect behavior"
+    ]
+  },
+  "rendering": {
+    "anchors": "All source cells centered at (0.5,0.5); sourceRect includes padding.",
+    "layers": [
+      "terrain",
+      "decals-routes",
+      "build-overlays",
+      "structures",
+      "bags",
+      "actors-enemies",
+      "projectiles-effects",
+      "selection",
+      "hp-nicknames-timers"
+    ],
+    "motion": "Procedural ground-plane interpolation, aim/recoil and bounded particles only; no perspective transformations.",
+    "fallback": "Temporary silhouette may keep inspection usable if an art load fails; final visual acceptance requires actual raster loading."
+  }
+}

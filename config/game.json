@@ -1,0 +1,3348 @@
+{
+  "schemaVersion": 1,
+  "clock": {
+    "fixedStepMs": 50,
+    "pumpIntervalMs": 50,
+    "stallResetWallMs": 1000,
+    "adminPauseSaveWallMs": 300000
+  },
+  "phases": {
+    "preparationGameMs": 360000,
+    "tdBuildGameMs": 120000
+  },
+  "activity": {
+    "inactiveWallMs": 600000,
+    "speedupDailyGameMs": 25200000
+  },
+  "maps": {
+    "width": 36,
+    "height": 26,
+    "home": {
+      "width": 50,
+      "height": 34
+    },
+    "min": 12,
+    "max": 64,
+    "maxGenerationAttempts": 32,
+    "routeLengthMin": 1.8,
+    "routeLengthMax": 2.6,
+    "routeReferenceLength": 2.13,
+    "routeFactorMin": 0.8,
+    "routeFactorMax": 1.2
+  },
+  "publication": {
+    "runningHz": 5,
+    "pausedHz": 1,
+    "maxEvents": 200,
+    "maxSocketBytes": 1048576,
+    "keyFrameIntervalMs": 5000
+  },
+  "limits": {
+    "maxJoined": 10,
+    "maxEnemies": 250,
+    "maxSpectators": 50,
+    "commandLength": 512,
+    "inputsPerSecond": 4,
+    "burst": 8,
+    "bodyBytes": 16384
+  },
+  "starter": {
+    "coins": 160,
+    "ore": 4,
+    "medkits": 1,
+    "hp": 500,
+    "speed": 1
+  },
+  "injury": {
+    "bleedGameMs": 45000,
+    "hospitalWallMs": 600000,
+    "reviveBaseGameMs": 8000,
+    "medicReviveGameMs": 5000,
+    "restoredHpRatio": 0.3,
+    "maxRevivesPerWave": 2,
+    "repeatReviveGameMs": 2000
+  },
+  "tasks": {
+    "trainingGameMs": 60000,
+    "trainingCost": {
+      "coins": 0,
+      "ore": 0,
+      "medkits": 0
+    },
+    "enduranceTrainingCost": {
+      "coins": 0,
+      "ore": 0,
+      "medkits": 0
+    },
+    "trainingXp": 20,
+    "trainingRanks": 1,
+    "miningGameMs": 15000,
+    "miningOutput": {
+      "coins": 15,
+      "ore": 3,
+      "medkits": 0
+    },
+    "healGameMs": 5000,
+    "healHp": 150,
+    "repairGameMs": 5000,
+    "repairCost": {
+      "coins": 2,
+      "ore": 0,
+      "medkits": 0
+    },
+    "repairHp": {
+      "preparation": 188,
+      "battle": 38
+    },
+    "stationRangeCells": 1
+  },
+  "construction": {
+    "buildGameMs": 8000,
+    "upgradeGameMs": 2000,
+    "fortGameMs": 40000,
+    "upgradeCoinsFactor": 0.75,
+    "upgradeOreFactor": 0.5,
+    "useCatalogUpgradeCosts": true,
+    "damagePerLevel": 0.35,
+    "rangePerLevel": 0.25,
+    "intervalPerLevel": 0.9
+  },
+  "progression": {
+    "levelCap": 20,
+    "rankCap": 20,
+    "nextLevelXpFactor": 40,
+    "hpPerLevel": 11,
+    "hpPerEndurance": 10,
+    "damagePerShooting": 0.02,
+    "maxDamageBonus": 0.4,
+    "speedPerEndurance": 0.01,
+    "maxSpeedBonus": 0.5,
+    "reviveDiscountGameMs": 100,
+    "minReviveGameMs": 3000,
+    "waveXpBase": 10,
+    "waveXpFactor": 5,
+    "actionXp": {
+      "kill": 1,
+      "revive": 5,
+      "build": 2,
+      "repair": 1,
+      "capPerWave": 20
+    },
+    "survivalAchievementWaves": 5,
+    "unlocks": [
+      {
+        "id": "pistol",
+        "name": "Пистолет",
+        "level": 1,
+        "skill": null,
+        "rank": 0
+      },
+      {
+        "id": "shotgun",
+        "name": "Дробовик",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 3
+      },
+      {
+        "id": "automatic",
+        "name": "Автомат",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 5
+      },
+      {
+        "id": "rifle",
+        "name": "Винтовка",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 7
+      },
+      {
+        "id": "carbine",
+        "name": "Карабин",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 9
+      },
+      {
+        "id": "marksman",
+        "name": "Марксманская винтовка",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 11
+      },
+      {
+        "id": "light-machinegun",
+        "name": "Ручной пулемёт",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 13
+      },
+      {
+        "id": "sniper",
+        "name": "Снайперская винтовка",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 15
+      },
+      {
+        "id": "heavy-rifle",
+        "name": "Крупнокалиберная винтовка",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 17
+      },
+      {
+        "id": "railgun",
+        "name": "Рельсотрон",
+        "level": 1,
+        "skill": "shooting",
+        "rank": 20
+      },
+      {
+        "id": "stick",
+        "name": "Палка",
+        "level": 1,
+        "skill": null,
+        "rank": 0
+      },
+      {
+        "id": "knife",
+        "name": "Нож",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 2
+      },
+      {
+        "id": "club",
+        "name": "Дубинка",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 4
+      },
+      {
+        "id": "machete",
+        "name": "Мачете",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 6
+      },
+      {
+        "id": "crowbar",
+        "name": "Лом",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 8
+      },
+      {
+        "id": "hatchet",
+        "name": "Топорик",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 10
+      },
+      {
+        "id": "saber",
+        "name": "Сабля",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 12
+      },
+      {
+        "id": "battle-axe",
+        "name": "Копьё",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 14
+      },
+      {
+        "id": "spear",
+        "name": "Секира",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 16
+      },
+      {
+        "id": "war-hammer",
+        "name": "Молот",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 18
+      },
+      {
+        "id": "halberd",
+        "name": "Алебарда",
+        "level": 1,
+        "skill": "endurance",
+        "rank": 20
+      }
+    ]
+  },
+  "talents": {
+    "respecCoinsPerWave": 25,
+    "catalog": [
+      {"id":"scout","name":"Разведчик","branch":"scouting","cost":1,"requires":[],"effect":"В Подготовке видит тему следующей волны, три главных вида и военачальника или босса; с начала TD — точный состав","squadAura":null,"enabled":true},
+      {"id":"tracker","name":"Следопыт","branch":"scouting","cost":1,"requires":[{"kind":"talent","id":"scout"}],"effect":"Подсвечены входы с наибольшим числом врагов и время до военачальника","squadAura":null,"enabled":true},
+      {"id":"signaller","name":"Связист","branch":"scouting","cost":1,"requires":[{"kind":"talent","id":"scout"},{"kind":"level","level":4}],"effect":"Всё, что видят Разведчик и Следопыт, видит весь отряд","squadAura":null,"enabled":true},
+      {"id":"connoisseur","name":"Знаток","branch":"scouting","cost":2,"requires":[{"kind":"achievement","id":"naturalist-1","name":"Натуралист I"}],"effect":"+10% урона по видам, уже записанным в бестиарий героя","squadAura":null,"enabled":true},
+      {"id":"marksman","name":"Меткость","branch":"combat","cost":1,"requires":[{"kind":"skill","skill":"shooting","rank":5}],"effect":"+5% урона огнестрелом","squadAura":null,"enabled":true},
+      {"id":"finisher","name":"Добивание","branch":"combat","cost":1,"requires":[],"effect":"+15% урона по врагам с HP ниже 30%","squadAura":null,"enabled":true},
+      {"id":"armor-breaker","name":"Бронелом","branch":"combat","cost":1,"requires":[{"kind":"skill","skill":"endurance","rank":5}],"effect":"Ближний бой пробивает 15% брони от аур врагов","squadAura":null,"enabled":true},
+      {"id":"suppression","name":"Подавление","branch":"combat","cost":2,"requires":[{"kind":"skill","skill":"shooting","rank":10},{"kind":"level","level":4}],"effect":"Попадание огнестрелом замедляет цель на 15% на 1,5 с","squadAura":null,"enabled":true},
+      {"id":"chief-hunter","name":"Охотник на вожаков","branch":"combat","cost":2,"requires":[{"kind":"achievement","id":"kingslayer","name":"Цареубийца"}],"effect":"+30% урона по военачальникам и боссам","squadAura":null,"enabled":true},
+      {"id":"second-wind","name":"Второе дыхание","branch":"combat","cost":3,"requires":[{"kind":"achievement","id":"survivor","name":"Живучий"}],"effect":"Раз в волну удар, который ранил бы, оставляет 1 HP и даёт 2 с неуязвимости","squadAura":null,"enabled":true},
+      {"id":"sapper","name":"Сапёр","branch":"engineering","cost":1,"requires":[],"effect":"Шипы героя бьют на 25% сильнее","squadAura":null,"enabled":true},
+      {"id":"spare-blueprints","name":"Запасные чертежи","branch":"engineering","cost":1,"requires":[],"effect":"Первая башня героя на каждой карте TD на 20% дешевле","squadAura":null,"enabled":true},
+      {"id":"field-kit","name":"Полевая аптечка","branch":"medicine","cost":2,"requires":[],"effect":"+1 аптечка в начале каждой Подготовки","squadAura":null,"enabled":true},
+      {"id":"guardian-angel","name":"Ангел-хранитель","branch":"medicine","cost":3,"requires":[{"kind":"achievement","id":"savior-2","name":"Спаситель II"}],"effect":"Раз в волну сам поднимает союзника, упавшего в 3 клетках, без аптечки","squadAura":null,"enabled":true},
+      {"id":"prospector","name":"Старатель","branch":"supply","cost":1,"requires":[],"effect":"+1 руда за каждую добычу","squadAura":null,"enabled":true},
+      {"id":"trader","name":"Торговец","branch":"supply","cost":1,"requires":[],"effect":"−10% к ценам магазина","squadAura":null,"enabled":true},
+      {"id":"quartermaster","name":"Интендант","branch":"supply","cost":2,"requires":[{"kind":"achievement","id":"veteran-1","name":"Ветеран I"}],"effect":"+20 монет в начале каждой Подготовки","squadAura":null,"enabled":true},
+      {"id":"shoulder-to-shoulder","name":"Плечом к плечу","branch":"squad","cost":1,"requires":[],"effect":"+10% брони, пока в 1,5 клетки стоит союзник","squadAura":null,"enabled":true},
+      {"id":"banner","name":"Знамя","branch":"squad","cost":2,"requires":[{"kind":"level","level":5}],"effect":"Герои в 3 клетках от владельца, включая его, наносят +8% урона","squadAura":"banner","enabled":true},
+      {"id":"last-stand","name":"Последний рубеж","branch":"squad","cost":3,"requires":[{"kind":"achievement","id":"last-stand","name":"Последний рубеж"}],"effect":"Пока у ядра меньше 25% HP, отряд получает +15% урона и скорости атаки","squadAura":"last-stand","enabled":true},
+      {"id":"battle-cry","name":"Боевой клич","branch":"squad","cost":2,"requires":[{"kind":"achievement","id":"trophy-warlord","name":"Трофей: Гракх"}],"effect":"В начале обороны героев весь отряд получает +20% скорости движения на 10 с","squadAura":null,"enabled":true},
+      {"id":"stinger","name":"Жало","branch":"combat","cost":2,"requires":[{"kind":"achievement","id":"trophy-hive-queen","name":"Трофей: Ксиррак"}],"effect":"Удары ближнего боя отравляют: 3 урона в секунду 4 с, до 3 стаков","squadAura":null,"enabled":true},
+      {"id":"cold-blood","name":"Холодная кровь","branch":"combat","cost":2,"requires":[{"kind":"achievement","id":"trophy-lich","name":"Трофей: Вельгорн"}],"effect":"Кровотечение героя длится 60 с вместо 45, враги в 1,5 клетки от него замедлены на 30%","squadAura":null,"enabled":true},
+      {"id":"stonemason","name":"Каменщик","branch":"engineering","cost":3,"requires":[{"kind":"achievement","id":"trophy-colossus","name":"Трофей: Горн"}],"effect":"Стены и ядро получают +10% макс. HP на забег","squadAura":"stonemason","enabled":true},
+      {"id":"ash-volley","name":"Пепельный залп","branch":"combat","cost":2,"requires":[{"kind":"achievement","id":"trophy-dragon","name":"Трофей: Игнар"}],"effect":"Каждый пятый выстрел поджигает цели: 20% нанесённого урона в секунду 3 с","squadAura":null,"enabled":true},
+      {"id":"repairman","name":"Ремонтник","branch":"engineering","cost":0,"requires":[{"kind":"skill","skill":"construction","rank":5}],"effect":"Цикл ремонта стоит 1 монету вместо 2","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"sturdy-masonry","name":"Крепкая кладка","branch":"engineering","cost":0,"requires":[{"kind":"skill","skill":"construction","rank":10}],"effect":"Ремонт в обороне героев восстанавливает на треть больше HP (1/15 вместо 1/20)","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"thrifty-design","name":"Экономный проект","branch":"engineering","cost":0,"requires":[{"kind":"skill","skill":"construction","rank":15}],"effect":"Первое улучшение каждой своей башни TD на 25% дешевле","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"master-builder","name":"Мастер-строитель","branch":"engineering","cost":0,"requires":[{"kind":"skill","skill":"construction","rank":20}],"effect":"Укрепления героя (баррикада, турель) получают +25% макс. HP","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"steady-hand","name":"Твёрдая рука","branch":"medicine","cost":0,"requires":[{"kind":"skill","skill":"medicine","rank":5}],"effect":"Урон по спасателю не прерывает подъём, а продлевает его на 1 с","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"second-chance","name":"Второй шанс","branch":"medicine","cost":0,"requires":[{"kind":"skill","skill":"medicine","rank":10}],"effect":"Одного героя можно поднять за волну 3 раза вместо 2","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"field-infirmary","name":"Полевой лазарет","branch":"medicine","cost":0,"requires":[{"kind":"skill","skill":"medicine","rank":15}],"effect":"Подъём возвращает 45% макс. HP вместо 30%","squadAura":null,"enabled":true,"kind":"mastery"},
+      {"id":"medical-miracle","name":"Чудо медицины","branch":"medicine","cost":0,"requires":[{"kind":"skill","skill":"medicine","rank":20}],"effect":"Раз в волну подъём не тратит аптечку","squadAura":null,"enabled":true,"kind":"mastery"}
+    ]
+  },
+  "gear": {
+    "armorReduction": 0.15,
+    "rationHp": 100,
+    "hospitalLosesConsumables": true,
+    "maxOwnedItems": 20,
+    "items": [
+      {
+        "id": "pistol",
+        "name": "Пистолет",
+        "category": "weapon",
+        "sellValue": 20
+      },
+      {
+        "id": "shotgun",
+        "name": "Дробовик",
+        "category": "weapon",
+        "sellValue": 50
+      },
+      {
+        "id": "automatic",
+        "name": "Автомат",
+        "category": "weapon",
+        "sellValue": 70
+      },
+      {
+        "id": "rifle",
+        "name": "Винтовка",
+        "category": "weapon",
+        "sellValue": 90
+      },
+      {
+        "id": "carbine",
+        "name": "Карабин",
+        "category": "weapon",
+        "sellValue": 115
+      },
+      {
+        "id": "marksman",
+        "name": "Марксманская винтовка",
+        "category": "weapon",
+        "sellValue": 145
+      },
+      {
+        "id": "light-machinegun",
+        "name": "Ручной пулемёт",
+        "category": "weapon",
+        "sellValue": 180
+      },
+      {
+        "id": "sniper",
+        "name": "Снайперская винтовка",
+        "category": "weapon",
+        "sellValue": 225
+      },
+      {
+        "id": "heavy-rifle",
+        "name": "Крупнокалиберная винтовка",
+        "category": "weapon",
+        "sellValue": 280
+      },
+      {
+        "id": "railgun",
+        "name": "Рельсотрон",
+        "category": "weapon",
+        "sellValue": 350
+      },
+      {
+        "id": "stick",
+        "name": "Палка",
+        "category": "weapon",
+        "sellValue": 0
+      },
+      {
+        "id": "knife",
+        "name": "Нож",
+        "category": "weapon",
+        "sellValue": 27
+      },
+      {
+        "id": "club",
+        "name": "Дубинка",
+        "category": "weapon",
+        "sellValue": 40
+      },
+      {
+        "id": "machete",
+        "name": "Мачете",
+        "category": "weapon",
+        "sellValue": 55
+      },
+      {
+        "id": "crowbar",
+        "name": "Лом",
+        "category": "weapon",
+        "sellValue": 72
+      },
+      {
+        "id": "hatchet",
+        "name": "Топорик",
+        "category": "weapon",
+        "sellValue": 92
+      },
+      {
+        "id": "saber",
+        "name": "Сабля",
+        "category": "weapon",
+        "sellValue": 115
+      },
+      {
+        "id": "battle-axe",
+        "name": "Копьё",
+        "category": "weapon",
+        "sellValue": 142
+      },
+      {
+        "id": "spear",
+        "name": "Секира",
+        "category": "weapon",
+        "sellValue": 175
+      },
+      {
+        "id": "war-hammer",
+        "name": "Молот",
+        "category": "weapon",
+        "sellValue": 215
+      },
+      {
+        "id": "halberd",
+        "name": "Алебарда",
+        "category": "weapon",
+        "sellValue": 265
+      },
+      {
+        "id": "armor",
+        "name": "Броня",
+        "category": "armor",
+        "sellValue": 37
+      },
+      {
+        "id": "medkit",
+        "name": "Аптечка",
+        "category": "consumable",
+        "sellValue": 0
+      }
+    ]
+  },
+  "combat": {
+    "wallHp": 2600,
+    "coreHp": 3500,
+    "spawnIntervalGameMs": 1000,
+    "hdBatchSize": 7,
+    "hdBatchIntervalGameMs": 12000,
+    "maxSlow": 0.6,
+    "minimumSpeedRatio": 0.25,
+    "maxBurnDps": 35,
+    "riflePenetration": 0.2,
+    "enemies": [
+      {
+        "kind": "runner",
+        "threatCost": 2,
+        "hp": 100,
+        "speed": 1.5,
+        "damage": 3.5,
+        "intervalGameMs": 1000,
+        "range": 1.5,
+        "reward": 7,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 1,
+        "mixWeight": 1,
+        "tags": [
+          "swarm"
+        ]
+      },
+      {
+        "kind": "fighter",
+        "threatCost": 4,
+        "hp": 190,
+        "speed": 1,
+        "damage": 5.5,
+        "intervalGameMs": 1200,
+        "range": 1.5,
+        "reward": 14,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 1,
+        "mixWeight": 1,
+        "tags": [
+          "horde"
+        ]
+      },
+      {
+        "kind": "frost-resistant",
+        "threatCost": 6,
+        "hp": 250,
+        "speed": 1.1,
+        "damage": 5.5,
+        "intervalGameMs": 1200,
+        "range": 1.5,
+        "reward": 21,
+        "ballisticResistance": 0,
+        "frostResistance": 0.5,
+        "slowResistance": 0.5,
+        "unlockWave": 2,
+        "mixWeight": 1
+      },
+      {
+        "kind": "brute",
+        "threatCost": 8,
+        "hp": 440,
+        "speed": 0.7,
+        "damage": 10,
+        "intervalGameMs": 1600,
+        "range": 1.5,
+        "reward": 28,
+        "ballisticResistance": 0.2,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 3,
+        "mixWeight": 1,
+        "tags": [
+          "siege"
+        ]
+      },
+      {
+        "kind": "gnat-swarm",
+        "flying": true,
+        "threatCost": 1,
+        "hp": 45,
+        "speed": 2.1,
+        "damage": 1.5,
+        "intervalGameMs": 700,
+        "range": 1.2,
+        "reward": 4,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0.3,
+        "unlockWave": 2,
+        "mixWeight": 2.5,
+        "tags": [
+          "swarm",
+          "hive"
+        ]
+      },
+      {
+        "kind": "stone-beetle",
+        "threatCost": 7,
+        "hp": 260,
+        "speed": 0.8,
+        "damage": 5,
+        "intervalGameMs": 1400,
+        "range": 1.4,
+        "reward": 25,
+        "ballisticResistance": 0.45,
+        "frostResistance": 0.2,
+        "slowResistance": 0.2,
+        "unlockWave": 4,
+        "mixWeight": 0.8,
+        "tags": [
+          "siege",
+          "hive"
+        ]
+      },
+      {
+        "kind": "bog-slime",
+        "threatCost": 4,
+        "hp": 170,
+        "speed": 0.75,
+        "damage": 4,
+        "intervalGameMs": 1300,
+        "range": 1.4,
+        "reward": 14,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 4,
+        "mixWeight": 0.8,
+        "tags": [
+          "marsh"
+        ],
+        "abilities": [
+          {
+            "kind": "split",
+            "spawn": "slimeling",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "kind": "slimeling",
+        "threatCost": 1,
+        "hp": 55,
+        "speed": 0.9,
+        "damage": 2,
+        "intervalGameMs": 1100,
+        "range": 1.2,
+        "reward": 0,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 1,
+        "mixWeight": 1,
+        "summonOnly": true
+      },
+      {
+        "kind": "spitter",
+        "threatCost": 6,
+        "hp": 130,
+        "speed": 1,
+        "damage": 5,
+        "intervalGameMs": 1500,
+        "range": 4.5,
+        "reward": 21,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 5,
+        "mixWeight": 0.6,
+        "tags": [
+          "marsh"
+        ]
+      },
+      {
+        "kind": "shieldbearer",
+        "threatCost": 9,
+        "hp": 300,
+        "speed": 0.8,
+        "damage": 5,
+        "intervalGameMs": 1400,
+        "range": 1.4,
+        "reward": 32,
+        "ballisticResistance": 0.15,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 6,
+        "mixWeight": 0.6,
+        "tags": [
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "shield",
+            "amount": 220
+          }
+        ]
+      },
+      {
+        "kind": "drummer",
+        "threatCost": 10,
+        "hp": 210,
+        "speed": 0.9,
+        "damage": 3,
+        "intervalGameMs": 1500,
+        "range": 1.4,
+        "reward": 35,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 6,
+        "mixWeight": 0.35,
+        "maxBudgetShare": 0.1,
+        "tags": [
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "aura-haste",
+            "radius": 3.5,
+            "bonus": 0.3
+          }
+        ]
+      },
+      {
+        "kind": "wolf-rider",
+        "threatCost": 9,
+        "hp": 220,
+        "speed": 2,
+        "damage": 7,
+        "intervalGameMs": 900,
+        "range": 1.5,
+        "reward": 32,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 7,
+        "mixWeight": 0.7,
+        "tags": [
+          "swarm",
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "enrage",
+            "belowHpRatio": 0.4,
+            "speedBonus": 0.25,
+            "damageBonus": 0.4
+          }
+        ]
+      },
+      {
+        "kind": "sapper",
+        "threatCost": 6,
+        "hp": 90,
+        "speed": 1.7,
+        "damage": 2,
+        "intervalGameMs": 1000,
+        "range": 1.4,
+        "reward": 21,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 7,
+        "mixWeight": 0.5,
+        "tags": [
+          "siege",
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "explode",
+            "radius": 2,
+            "structureDamage": 260,
+            "heroDamage": 40
+          }
+        ]
+      },
+      {
+        "kind": "moss-troll",
+        "threatCost": 16,
+        "hp": 480,
+        "speed": 0.65,
+        "damage": 12,
+        "intervalGameMs": 1700,
+        "range": 1.6,
+        "reward": 56,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 8,
+        "mixWeight": 0.45,
+        "tags": [
+          "marsh"
+        ],
+        "abilities": [
+          {
+            "kind": "regen",
+            "hpPerSec": 8,
+            "pausedByBurn": true
+          }
+        ]
+      },
+      {
+        "kind": "banner-bearer",
+        "threatCost": 14,
+        "hp": 240,
+        "speed": 0.9,
+        "damage": 4,
+        "intervalGameMs": 1500,
+        "range": 1.4,
+        "reward": 49,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 8,
+        "mixWeight": 0.22,
+        "maxBudgetShare": 0.12,
+        "tags": [
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "aura-armor",
+            "radius": 3.5,
+            "reduction": 0.2
+          },
+          {
+            "kind": "aura-rage",
+            "radius": 3.5,
+            "bonus": 0.25
+          }
+        ]
+      },
+      {
+        "kind": "shaman",
+        "threatCost": 12,
+        "hp": 190,
+        "speed": 0.85,
+        "damage": 3,
+        "intervalGameMs": 1500,
+        "range": 1.4,
+        "reward": 42,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 9,
+        "mixWeight": 0.3,
+        "maxBudgetShare": 0.1,
+        "tags": [
+          "marsh",
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "aura-heal",
+            "radius": 3,
+            "hpPerSec": 10
+          }
+        ]
+      },
+      {
+        "kind": "rust-mite",
+        "threatCost": 9,
+        "hp": 120,
+        "speed": 1.2,
+        "damage": 3,
+        "intervalGameMs": 1200,
+        "range": 1.3,
+        "reward": 32,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 9,
+        "mixWeight": 0.4,
+        "maxBudgetShare": 0.1,
+        "tags": [
+          "hive"
+        ],
+        "abilities": [
+          {
+            "kind": "tower-corrode",
+            "radius": 3,
+            "reduction": 0.3
+          }
+        ]
+      },
+      {
+        "kind": "ember-imp",
+        "threatCost": 6,
+        "hp": 110,
+        "speed": 1.8,
+        "damage": 5,
+        "intervalGameMs": 1000,
+        "range": 1.4,
+        "reward": 21,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 9,
+        "mixWeight": 0.7,
+        "fireResistance": 0.9,
+        "tags": [
+          "swarm",
+          "inferno"
+        ]
+      },
+      {
+        "kind": "wraith",
+        "flying": true,
+        "threatCost": 8,
+        "hp": 120,
+        "speed": 1.6,
+        "damage": 4,
+        "intervalGameMs": 1100,
+        "range": 1.4,
+        "reward": 28,
+        "ballisticResistance": 0,
+        "frostResistance": 0.3,
+        "slowResistance": 0,
+        "unlockWave": 10,
+        "mixWeight": 0.55,
+        "tags": [
+          "haunt"
+        ],
+        "abilities": [
+          {
+            "kind": "evasion",
+            "chance": 0.4
+          }
+        ]
+      },
+      {
+        "kind": "spore-bloom",
+        "threatCost": 8,
+        "hp": 160,
+        "speed": 0.7,
+        "damage": 3,
+        "intervalGameMs": 1500,
+        "range": 1.3,
+        "reward": 28,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 11,
+        "mixWeight": 0.4,
+        "maxBudgetShare": 0.1,
+        "tags": [
+          "marsh"
+        ],
+        "abilities": [
+          {
+            "kind": "death-heal",
+            "radius": 2.5,
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "kind": "brood-mother",
+        "threatCost": 18,
+        "hp": 360,
+        "speed": 0.6,
+        "damage": 4,
+        "intervalGameMs": 1600,
+        "range": 1.5,
+        "reward": 63,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 12,
+        "mixWeight": 0.25,
+        "maxBudgetShare": 0.12,
+        "tags": [
+          "hive"
+        ],
+        "abilities": [
+          {
+            "kind": "summon",
+            "spawn": "gnat-swarm",
+            "count": 2,
+            "everyGameMs": 6000,
+            "maxAlive": 8
+          }
+        ]
+      },
+      {
+        "kind": "fog-wisp",
+        "flying": true,
+        "threatCost": 12,
+        "hp": 100,
+        "speed": 1.3,
+        "damage": 2,
+        "intervalGameMs": 1200,
+        "range": 1.2,
+        "reward": 42,
+        "ballisticResistance": 0,
+        "frostResistance": 0.5,
+        "slowResistance": 0.3,
+        "unlockWave": 13,
+        "mixWeight": 0.3,
+        "maxBudgetShare": 0.1,
+        "tags": [
+          "haunt"
+        ],
+        "abilities": [
+          {
+            "kind": "tower-jam",
+            "radius": 3.5,
+            "periodGameMs": 8000,
+            "durationGameMs": 2500
+          }
+        ]
+      },
+      {
+        "kind": "berserker",
+        "threatCost": 14,
+        "hp": 380,
+        "speed": 1.1,
+        "damage": 9,
+        "intervalGameMs": 900,
+        "range": 1.5,
+        "reward": 49,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 13,
+        "mixWeight": 0.5,
+        "tags": [
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "enrage",
+            "belowHpRatio": 0.5,
+            "speedBonus": 0.5,
+            "damageBonus": 0.5
+          }
+        ]
+      },
+      {
+        "kind": "bone-knight",
+        "bleedImmune": true,
+        "threatCost": 15,
+        "hp": 420,
+        "speed": 0.85,
+        "damage": 9,
+        "intervalGameMs": 1200,
+        "range": 1.6,
+        "reward": 53,
+        "ballisticResistance": 0.2,
+        "frostResistance": 0.3,
+        "slowResistance": 0,
+        "unlockWave": 14,
+        "mixWeight": 0.5,
+        "tags": [
+          "haunt"
+        ],
+        "abilities": [
+          {
+            "kind": "rebirth",
+            "hpRatio": 0.35
+          }
+        ]
+      },
+      {
+        "kind": "lull-moth",
+        "flying": true,
+        "threatCost": 11,
+        "hp": 140,
+        "speed": 1.4,
+        "damage": 2,
+        "intervalGameMs": 1200,
+        "range": 1.2,
+        "reward": 39,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 15,
+        "mixWeight": 0.3,
+        "maxBudgetShare": 0.1,
+        "tags": [
+          "haunt"
+        ],
+        "abilities": [
+          {
+            "kind": "tower-lull",
+            "radius": 4,
+            "slowdown": 0.4
+          }
+        ]
+      },
+      {
+        "kind": "captain",
+        "threatCost": 28,
+        "hp": 800,
+        "speed": 0.85,
+        "damage": 12,
+        "intervalGameMs": 1400,
+        "range": 1.6,
+        "reward": 98,
+        "ballisticResistance": 0,
+        "frostResistance": 0,
+        "slowResistance": 0,
+        "unlockWave": 15,
+        "mixWeight": 0.12,
+        "maxBudgetShare": 0.14,
+        "tags": [
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "aura-haste",
+            "radius": 4,
+            "bonus": 0.25
+          },
+          {
+            "kind": "aura-armor",
+            "radius": 4,
+            "reduction": 0.25
+          },
+          {
+            "kind": "aura-rage",
+            "radius": 4,
+            "bonus": 0.3
+          }
+        ]
+      },
+      {
+        "kind": "earth-golem",
+        "bleedImmune": true,
+        "threatCost": 22,
+        "hp": 800,
+        "speed": 0.5,
+        "damage": 14,
+        "intervalGameMs": 2000,
+        "range": 1.8,
+        "reward": 77,
+        "ballisticResistance": 0.5,
+        "frostResistance": 0.2,
+        "slowResistance": 0.7,
+        "unlockWave": 16,
+        "mixWeight": 0.35,
+        "tags": [
+          "siege"
+        ]
+      },
+      {
+        "kind": "ram",
+        "threatCost": 24,
+        "hp": 900,
+        "speed": 0.6,
+        "damage": 35,
+        "intervalGameMs": 2200,
+        "range": 1.8,
+        "reward": 84,
+        "ballisticResistance": 0.3,
+        "frostResistance": 0,
+        "slowResistance": 0.4,
+        "unlockWave": 18,
+        "mixWeight": 0.3,
+        "tags": [
+          "siege",
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "siege",
+            "multiplier": 4
+          }
+        ]
+      },
+      {
+        "kind": "high-shaman",
+        "threatCost": 30,
+        "hp": 600,
+        "speed": 0.8,
+        "damage": 6,
+        "intervalGameMs": 1500,
+        "range": 1.6,
+        "reward": 105,
+        "ballisticResistance": 0,
+        "frostResistance": 0.2,
+        "slowResistance": 0,
+        "unlockWave": 19,
+        "mixWeight": 0.1,
+        "maxBudgetShare": 0.14,
+        "tags": [
+          "marsh",
+          "haunt"
+        ],
+        "abilities": [
+          {
+            "kind": "aura-heal",
+            "radius": 4,
+            "hpPerSec": 25
+          },
+          {
+            "kind": "rebirth",
+            "hpRatio": 0.4
+          }
+        ]
+      },
+      {
+        "kind": "boss-warlord",
+        "threatCost": 60,
+        "hp": 3200,
+        "speed": 0.6,
+        "damage": 28,
+        "intervalGameMs": 1800,
+        "range": 2.4,
+        "reward": 252,
+        "ballisticResistance": 0.25,
+        "frostResistance": 0.2,
+        "slowResistance": 0.6,
+        "unlockWave": 10,
+        "mixWeight": 1,
+        "bossOnly": true,
+        "tags": [
+          "horde"
+        ],
+        "abilities": [
+          {
+            "kind": "aura-haste",
+            "radius": 5,
+            "bonus": 0.2
+          },
+          {
+            "kind": "aura-rage",
+            "radius": 5,
+            "bonus": 0.3
+          },
+          {
+            "kind": "aura-armor",
+            "radius": 5,
+            "reduction": 0.15
+          },
+          {
+            "kind": "summon",
+            "spawn": "wolf-rider",
+            "count": 2,
+            "everyGameMs": 12000,
+            "maxAlive": 4
+          },
+          {
+            "kind": "enrage",
+            "belowHpRatio": 0.4,
+            "speedBonus": 0.3,
+            "damageBonus": 0.4
+          }
+        ]
+      },
+      {
+        "kind": "boss-hive-queen",
+        "threatCost": 110,
+        "hp": 6500,
+        "speed": 0.45,
+        "damage": 22,
+        "intervalGameMs": 1700,
+        "range": 2.6,
+        "reward": 462,
+        "ballisticResistance": 0.2,
+        "frostResistance": 0.4,
+        "slowResistance": 0.8,
+        "unlockWave": 20,
+        "mixWeight": 1,
+        "bossOnly": true,
+        "tags": [
+          "hive"
+        ],
+        "abilities": [
+          {
+            "kind": "shield",
+            "amount": 800
+          },
+          {
+            "kind": "summon",
+            "spawn": "gnat-swarm",
+            "count": 5,
+            "everyGameMs": 4000,
+            "maxAlive": 20
+          },
+          {
+            "kind": "aura-heal",
+            "radius": 5,
+            "hpPerSec": 15
+          },
+          {
+            "kind": "tower-lull",
+            "radius": 5,
+            "slowdown": 0.35
+          }
+        ]
+      },
+      {
+        "kind": "boss-lich",
+        "threatCost": 160,
+        "hp": 9000,
+        "speed": 0.55,
+        "damage": 30,
+        "intervalGameMs": 1800,
+        "range": 3.2,
+        "reward": 672,
+        "ballisticResistance": 0.3,
+        "frostResistance": 0.9,
+        "slowResistance": 0.9,
+        "unlockWave": 30,
+        "mixWeight": 1,
+        "bossOnly": true,
+        "tags": [
+          "haunt"
+        ],
+        "abilities": [
+          {
+            "kind": "tower-jam",
+            "radius": 6,
+            "periodGameMs": 7000,
+            "durationGameMs": 3000
+          },
+          {
+            "kind": "summon",
+            "spawn": "bone-knight",
+            "count": 1,
+            "everyGameMs": 15000,
+            "maxAlive": 4
+          },
+          {
+            "kind": "rebirth",
+            "hpRatio": 0.5
+          },
+          {
+            "kind": "evasion",
+            "chance": 0.2
+          },
+          {
+            "kind": "aura-armor",
+            "radius": 5,
+            "reduction": 0.2
+          }
+        ]
+      },
+      {
+        "kind": "boss-colossus",
+        "bleedImmune": true,
+        "threatCost": 220,
+        "hp": 15000,
+        "speed": 0.35,
+        "damage": 90,
+        "intervalGameMs": 2600,
+        "range": 3,
+        "reward": 924,
+        "ballisticResistance": 0.6,
+        "frostResistance": 0.3,
+        "slowResistance": 0.9,
+        "unlockWave": 40,
+        "mixWeight": 1,
+        "fireResistance": 0.3,
+        "bossOnly": true,
+        "tags": [
+          "siege"
+        ],
+        "abilities": [
+          {
+            "kind": "shield",
+            "amount": 2000
+          },
+          {
+            "kind": "siege",
+            "multiplier": 3
+          },
+          {
+            "kind": "enrage",
+            "belowHpRatio": 0.3,
+            "speedBonus": 0.4,
+            "damageBonus": 0.5
+          },
+          {
+            "kind": "split",
+            "spawn": "earth-golem",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "kind": "boss-dragon",
+        "flying": true,
+        "threatCost": 300,
+        "hp": 20000,
+        "speed": 0.8,
+        "damage": 60,
+        "intervalGameMs": 1500,
+        "range": 4,
+        "reward": 1260,
+        "ballisticResistance": 0.35,
+        "frostResistance": 0.1,
+        "slowResistance": 0.6,
+        "unlockWave": 50,
+        "mixWeight": 1,
+        "fireResistance": 1,
+        "bossOnly": true,
+        "tags": [
+          "inferno"
+        ],
+        "abilities": [
+          {
+            "kind": "tower-corrode",
+            "radius": 6,
+            "reduction": 0.35
+          },
+          {
+            "kind": "tower-jam",
+            "radius": 6,
+            "periodGameMs": 6000,
+            "durationGameMs": 2500
+          },
+          {
+            "kind": "aura-rage",
+            "radius": 6,
+            "bonus": 0.3
+          },
+          {
+            "kind": "summon",
+            "spawn": "ember-imp",
+            "count": 3,
+            "everyGameMs": 8000,
+            "maxAlive": 12
+          },
+          {
+            "kind": "rebirth",
+            "hpRatio": 0.3
+          },
+          {
+            "kind": "enrage",
+            "belowHpRatio": 0.5,
+            "speedBonus": 0.3,
+            "damageBonus": 0.4
+          }
+        ]
+      }
+    ],
+    "weaponPenetration": {
+      "carbine": 0.1,
+      "marksman": 0.2,
+      "light-machinegun": 0.12,
+      "sniper": 0.25,
+      "heavy-rifle": 0.35,
+      "railgun": 0.5
+    },
+    "waves": {
+      "bossHpPerPlayer": 0.35,
+      "themes": [
+        {
+          "id": "mixed",
+          "name": "Смешанная",
+          "fromWave": 1,
+          "tags": [],
+          "boost": 1,
+          "weight": 3
+        },
+        {
+          "id": "swarm",
+          "name": "Рой",
+          "fromWave": 2,
+          "tags": [
+            "swarm"
+          ],
+          "boost": 3,
+          "weight": 2
+        },
+        {
+          "id": "horde",
+          "name": "Орда",
+          "fromWave": 4,
+          "tags": [
+            "horde"
+          ],
+          "boost": 3,
+          "weight": 2
+        },
+        {
+          "id": "siege",
+          "name": "Осада",
+          "fromWave": 5,
+          "tags": [
+            "siege"
+          ],
+          "boost": 3,
+          "weight": 2
+        },
+        {
+          "id": "marsh",
+          "name": "Топь",
+          "fromWave": 6,
+          "tags": [
+            "marsh"
+          ],
+          "boost": 3,
+          "weight": 2
+        },
+        {
+          "id": "haunt",
+          "name": "Мор",
+          "fromWave": 10,
+          "tags": [
+            "haunt"
+          ],
+          "boost": 3,
+          "weight": 2
+        },
+        {
+          "id": "inferno",
+          "name": "Пекло",
+          "fromWave": 12,
+          "tags": [
+            "inferno"
+          ],
+          "boost": 4,
+          "weight": 1
+        },
+        {
+          "id": "hive",
+          "name": "Улей",
+          "fromWave": 8,
+          "tags": [
+            "hive"
+          ],
+          "boost": 3,
+          "weight": 2
+        }
+      ],
+      "events": [
+        {
+          "kind": "boss-warlord",
+          "firstWave": 10,
+          "every": 50,
+          "count": 1,
+          "scaleEvery": 50
+        },
+        {
+          "kind": "boss-hive-queen",
+          "firstWave": 20,
+          "every": 50,
+          "count": 1,
+          "scaleEvery": 50
+        },
+        {
+          "kind": "boss-lich",
+          "firstWave": 30,
+          "every": 50,
+          "count": 1,
+          "scaleEvery": 50
+        },
+        {
+          "kind": "boss-colossus",
+          "firstWave": 40,
+          "every": 50,
+          "count": 1,
+          "scaleEvery": 50
+        },
+        {
+          "kind": "boss-dragon",
+          "firstWave": 50,
+          "every": 50,
+          "count": 1,
+          "scaleEvery": 50
+        },
+        {
+          "kind": "captain",
+          "firstWave": 15,
+          "every": 10,
+          "count": 1,
+          "scaleEvery": 20
+        }
+      ]
+    }
+  },
+  "roles": {
+    "defensePursuit": 1,
+    "attackAcquire": 10,
+    "attackPursuit": 6,
+    "medicAcquire": 6,
+    "medicHealThreshold": 0.6,
+    "interactionRange": 1,
+    "medicSpeedFactor": 1.5
+  },
+  "difficulty": {
+    "baseBudget": 44,
+    "waveGrowth": 0.18,
+    "activeWeight": 1,
+    "passiveWeight": 0.25,
+    "woundedWeight": 0.1,
+    "powerMin": 0.85,
+    "powerMax": 1.15,
+    "growthCap": 1.3,
+    "enemyHpGrowth": 0.04,
+    "enemyDamageGrowth": 0.03,
+    "enemySpeedGrowth": 0.01,
+    "enemySpeedCap": 1.3,
+    "playerGrowth": 0.65,
+    "hpPowerWeight": 0.03,
+    "baselinePower": 31,
+    "powerBase": 0.9,
+    "powerRatio": 0.1,
+    "minWaveIncrease": 2,
+    "mixVarietyWave": 5,
+    "mixVarietyGrowth": 0.06
+  },
+  "catalogs": {
+    "shop": [
+      {
+        "id": "pistol",
+        "name": "Пистолет",
+        "category": "weapon",
+        "cost": {
+          "coins": 280,
+          "ore": 0,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "description": "Пистолет"
+      },
+      {
+        "id": "shotgun",
+        "name": "Дробовик",
+        "category": "weapon",
+        "cost": {
+          "coins": 700,
+          "ore": 14,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "shotgun",
+        "description": "Дробовик"
+      },
+      {
+        "id": "automatic",
+        "name": "Автомат",
+        "category": "weapon",
+        "cost": {
+          "coins": 980,
+          "ore": 21,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "automatic",
+        "description": "Автомат"
+      },
+      {
+        "id": "rifle",
+        "name": "Винтовка",
+        "category": "weapon",
+        "cost": {
+          "coins": 1260,
+          "ore": 28,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "rifle",
+        "description": "Винтовка"
+      },
+      {
+        "id": "carbine",
+        "name": "Карабин",
+        "category": "weapon",
+        "cost": {
+          "coins": 1610,
+          "ore": 35,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "carbine",
+        "description": "Карабин"
+      },
+      {
+        "id": "marksman",
+        "name": "Марксманская винтовка",
+        "category": "weapon",
+        "cost": {
+          "coins": 2030,
+          "ore": 42,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "marksman",
+        "description": "Марксманская винтовка"
+      },
+      {
+        "id": "light-machinegun",
+        "name": "Ручной пулемёт",
+        "category": "weapon",
+        "cost": {
+          "coins": 2520,
+          "ore": 56,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "light-machinegun",
+        "description": "Ручной пулемёт"
+      },
+      {
+        "id": "sniper",
+        "name": "Снайперская винтовка",
+        "category": "weapon",
+        "cost": {
+          "coins": 3150,
+          "ore": 70,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "sniper",
+        "description": "Снайперская винтовка"
+      },
+      {
+        "id": "heavy-rifle",
+        "name": "Крупнокалиберная винтовка",
+        "category": "weapon",
+        "cost": {
+          "coins": 3920,
+          "ore": 84,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "heavy-rifle",
+        "description": "Крупнокалиберная винтовка"
+      },
+      {
+        "id": "railgun",
+        "name": "Рельсотрон",
+        "category": "weapon",
+        "cost": {
+          "coins": 9800,
+          "ore": 210,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "railgun",
+        "description": "Сквозной луч до края карты"
+      },
+      {
+        "id": "knife",
+        "name": "Нож",
+        "category": "weapon",
+        "cost": {
+          "coins": 385,
+          "ore": 7,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "knife",
+        "description": "Нож"
+      },
+      {
+        "id": "club",
+        "name": "Дубинка",
+        "category": "weapon",
+        "cost": {
+          "coins": 560,
+          "ore": 14,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "club",
+        "description": "Дубинка"
+      },
+      {
+        "id": "machete",
+        "name": "Мачете",
+        "category": "weapon",
+        "cost": {
+          "coins": 770,
+          "ore": 14,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "machete",
+        "description": "Мачете"
+      },
+      {
+        "id": "crowbar",
+        "name": "Лом",
+        "category": "weapon",
+        "cost": {
+          "coins": 1015,
+          "ore": 21,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "crowbar",
+        "description": "Лом"
+      },
+      {
+        "id": "hatchet",
+        "name": "Топорик",
+        "category": "weapon",
+        "cost": {
+          "coins": 1295,
+          "ore": 28,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "hatchet",
+        "description": "Топорик"
+      },
+      {
+        "id": "saber",
+        "name": "Сабля",
+        "category": "weapon",
+        "cost": {
+          "coins": 1610,
+          "ore": 35,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "saber",
+        "description": "Сабля"
+      },
+      {
+        "id": "battle-axe",
+        "name": "Копьё",
+        "category": "weapon",
+        "cost": {
+          "coins": 1995,
+          "ore": 42,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "battle-axe",
+        "description": "Копьё"
+      },
+      {
+        "id": "spear",
+        "name": "Секира",
+        "category": "weapon",
+        "cost": {
+          "coins": 2450,
+          "ore": 56,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "spear",
+        "description": "Секира"
+      },
+      {
+        "id": "war-hammer",
+        "name": "Молот",
+        "category": "weapon",
+        "cost": {
+          "coins": 3010,
+          "ore": 70,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "war-hammer",
+        "description": "Молот"
+      },
+      {
+        "id": "halberd",
+        "name": "Алебарда",
+        "category": "weapon",
+        "cost": {
+          "coins": 3710,
+          "ore": 84,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": "halberd",
+        "description": "Алебарда"
+      },
+      {
+        "id": "armor",
+        "name": "Броня",
+        "category": "armor",
+        "cost": {
+          "coins": 75,
+          "ore": 2,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "description": "Броня"
+      },
+      {
+        "id": "medkit",
+        "name": "Аптечка",
+        "category": "consumable",
+        "cost": {
+          "coins": 20,
+          "ore": 0,
+          "medkits": 0
+        },
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "description": "Аптечка"
+      }
+    ],
+    "towers": [
+      {
+        "kind": "frost",
+        "name": "Мороз",
+        "cost": {
+          "coins": 72,
+          "ore": 3,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Мороз",
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 28,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 2,
+            "rangeCells": 4,
+            "intervalGameMs": 200,
+            "effects": [
+              {
+                "kind": "frost-slow",
+                "magnitude": 0.3,
+                "durationGameMs": 2000,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 54,
+              "ore": 2,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 2.7,
+            "rangeCells": 4.25,
+            "intervalGameMs": 180,
+            "effects": [
+              {
+                "kind": "frost-slow",
+                "magnitude": 0.4,
+                "durationGameMs": 3000,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 3.4,
+            "rangeCells": 4.5,
+            "intervalGameMs": 162,
+            "effects": [
+              {
+                "kind": "frost-slow",
+                "magnitude": 0.5,
+                "durationGameMs": 3000,
+                "radiusCells": null
+              },
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "fire",
+        "name": "Огонь",
+        "cost": {
+          "coins": 91,
+          "ore": 4,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Огонь",
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 48,
+              "ore": 2,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 40,
+            "rangeCells": 3.5,
+            "intervalGameMs": 1400,
+            "effects": [
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 1.25
+              },
+              {
+                "kind": "burn",
+                "magnitude": 7,
+                "durationGameMs": 3000,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 96,
+              "ore": 3,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 54,
+            "rangeCells": 3.75,
+            "intervalGameMs": 1260,
+            "effects": [
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 1.75
+              },
+              {
+                "kind": "burn",
+                "magnitude": 11,
+                "durationGameMs": 3000,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 68,
+            "rangeCells": 4,
+            "intervalGameMs": 1134,
+            "effects": [
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 1.75
+              },
+              {
+                "kind": "burn",
+                "magnitude": 11,
+                "durationGameMs": 5000,
+                "radiusCells": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "machinegun",
+        "name": "Пулемёт",
+        "cost": {
+          "coins": 86,
+          "ore": 3,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Пулемёт",
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 13,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 14,
+            "rangeCells": 4.5,
+            "intervalGameMs": 250,
+            "effects": []
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 26,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 18.9,
+            "rangeCells": 4.75,
+            "intervalGameMs": 225,
+            "effects": []
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 23.8,
+            "rangeCells": 5,
+            "intervalGameMs": 203,
+            "effects": []
+          }
+        ]
+      },
+      {
+        "kind": "spikes",
+        "name": "Шипы",
+        "cost": {
+          "coins": 39,
+          "ore": 2,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Шипы: ставятся на дорогу маршрута и бьют всех врагов на своей клетке.",
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 15,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 35,
+            "rangeCells": 0.5,
+            "intervalGameMs": 1000,
+            "effects": []
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 30,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 47.25,
+            "rangeCells": 0.5,
+            "intervalGameMs": 900,
+            "effects": []
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 59.5,
+            "rangeCells": 0.5,
+            "intervalGameMs": 810,
+            "effects": []
+          }
+        ]
+      },
+      {
+        "kind": "trap",
+        "name": "Ловушка",
+        "cost": {
+          "coins": 52,
+          "ore": 2,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Ловушка: ставится на маршрут и постоянно замедляет всех врагов на своей клетке.",
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 39,
+              "ore": 2,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 0,
+            "rangeCells": 0.5,
+            "intervalGameMs": 1200,
+            "effects": [
+              {
+                "kind": "snare",
+                "magnitude": 0.5,
+                "durationGameMs": 100,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 78,
+              "ore": 2,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 0,
+            "rangeCells": 0.5,
+            "intervalGameMs": 1080,
+            "effects": [
+              {
+                "kind": "snare",
+                "magnitude": 0.5,
+                "durationGameMs": 100,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 0,
+            "rangeCells": 0.5,
+            "intervalGameMs": 972,
+            "effects": [
+              {
+                "kind": "snare",
+                "magnitude": 0.5,
+                "durationGameMs": 100,
+                "radiusCells": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "ballista",
+        "name": "Баллиста",
+        "cost": {
+          "coins": 135,
+          "ore": 6,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Баллиста: бьёт дальше всех самого живучего врага в зоне. Болт нельзя увернуть, броню знамён он не учитывает.",
+        "requiredSkill": {
+          "skill": "construction",
+          "rank": 8
+        },
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 46,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 230,
+            "rangeCells": 6.5,
+            "intervalGameMs": 2800,
+            "effects": [
+              {
+                "kind": "pierce",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 91,
+              "ore": 3,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 310.5,
+            "rangeCells": 6.75,
+            "intervalGameMs": 2520,
+            "effects": [
+              {
+                "kind": "pierce",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": null
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 391,
+            "rangeCells": 7,
+            "intervalGameMs": 2268,
+            "effects": [
+              {
+                "kind": "pierce",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "mortar",
+        "name": "Мортира",
+        "cost": {
+          "coins": 120,
+          "ore": 5,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Мортира: тяжёлый снаряд с большим разлётом осколков. Лучшее против стай и слизней.",
+        "requiredSkill": {
+          "skill": "construction",
+          "rank": 3
+        },
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 92,
+              "ore": 3,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 95,
+            "rangeCells": 6,
+            "intervalGameMs": 3000,
+            "effects": [
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 1.75
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 180,
+              "ore": 5,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 128.25,
+            "rangeCells": 6.25,
+            "intervalGameMs": 2700,
+            "effects": [
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 2.75
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 161.5,
+            "rangeCells": 6.5,
+            "intervalGameMs": 2430,
+            "effects": [
+              {
+                "kind": "splash",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": 2.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "arc",
+        "name": "Тесла",
+        "cost": {
+          "coins": 105,
+          "ore": 5,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 3,
+        "description": "Тесла: молния перескакивает на соседних врагов и не знает сопротивления броне.",
+        "requiredSkill": {
+          "skill": "construction",
+          "rank": 5
+        },
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": {
+              "coins": 32,
+              "ore": 1,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 30,
+            "rangeCells": 3.5,
+            "intervalGameMs": 1000,
+            "effects": [
+              {
+                "kind": "chain",
+                "magnitude": 2,
+                "durationGameMs": 0,
+                "radiusCells": 2
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "upgradeCost": {
+              "coins": 63,
+              "ore": 2,
+              "medkits": 0
+            },
+            "upgradeDurationGameMs": 2000,
+            "damage": 40.5,
+            "rangeCells": 3.75,
+            "intervalGameMs": 900,
+            "effects": [
+              {
+                "kind": "chain",
+                "magnitude": 2,
+                "durationGameMs": 0,
+                "radiusCells": 2
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 51,
+            "rangeCells": 4,
+            "intervalGameMs": 810,
+            "effects": [
+              {
+                "kind": "chain",
+                "magnitude": 2,
+                "durationGameMs": 0,
+                "radiusCells": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "beacon",
+        "name": "Маяк",
+        "cost": {
+          "coins": 150,
+          "ore": 8,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 1,
+        "description": "Маяк сам не стреляет: башни рядом бьют на 20% сильнее и на 15% чаще, а враги не могут их заглушить. Усиления разных маяков не складываются.",
+        "requiredSkill": {
+          "skill": "construction",
+          "rank": 11
+        },
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 0,
+            "rangeCells": 4,
+            "intervalGameMs": 1000,
+            "effects": [
+              {
+                "kind": "aura-damage",
+                "magnitude": 0.2,
+                "durationGameMs": 0,
+                "radiusCells": null
+              },
+              {
+                "kind": "aura-rate",
+                "magnitude": 0.15,
+                "durationGameMs": 0,
+                "radiusCells": null
+              },
+              {
+                "kind": "cleanse",
+                "magnitude": 1,
+                "durationGameMs": 0,
+                "radiusCells": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "watchtower",
+        "name": "Сторожевая",
+        "cost": {
+          "coins": 260,
+          "ore": 26,
+          "medkits": 0
+        },
+        "buildDurationGameMs": 8000,
+        "maxLevel": 1,
+        "description": "Сторожевая башня: сама не стреляет. Внутри может сидеть один герой — он бьёт своим оружием с дальностью ×1,5 и уроном ×2,1.",
+        "requiredSkill": {
+          "skill": "construction",
+          "rank": 15
+        },
+        "levels": [
+          {
+            "level": 1,
+            "upgradeCost": null,
+            "upgradeDurationGameMs": null,
+            "damage": 0,
+            "rangeCells": 0,
+            "intervalGameMs": 1000,
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "weapons": [
+      {
+        "kind": "pistol",
+        "name": "Пистолет",
+        "damage": 12,
+        "range": 4,
+        "intervalGameMs": 1000,
+        "maxTargets": 1
+      },
+      {
+        "kind": "shotgun",
+        "name": "Дробовик",
+        "damage": 8,
+        "range": 2.5,
+        "intervalGameMs": 1400,
+        "maxTargets": 3
+      },
+      {
+        "kind": "automatic",
+        "name": "Автомат",
+        "damage": 9,
+        "range": 5,
+        "intervalGameMs": 450,
+        "maxTargets": 1
+      },
+      {
+        "kind": "rifle",
+        "name": "Винтовка",
+        "damage": 28,
+        "range": 6.5,
+        "intervalGameMs": 1200,
+        "maxTargets": 1
+      },
+      {
+        "kind": "carbine",
+        "name": "Карабин",
+        "damage": 16,
+        "range": 7,
+        "intervalGameMs": 650,
+        "maxTargets": 1
+      },
+      {
+        "kind": "marksman",
+        "name": "Марксманская винтовка",
+        "damage": 40,
+        "range": 9,
+        "intervalGameMs": 1450,
+        "maxTargets": 1
+      },
+      {
+        "kind": "light-machinegun",
+        "name": "Ручной пулемёт",
+        "damage": 13,
+        "range": 6.5,
+        "intervalGameMs": 450,
+        "maxTargets": 1
+      },
+      {
+        "kind": "sniper",
+        "name": "Снайперская винтовка",
+        "damage": 68,
+        "range": 11,
+        "intervalGameMs": 2100,
+        "maxTargets": 1
+      },
+      {
+        "kind": "heavy-rifle",
+        "name": "Крупнокалиберная винтовка",
+        "damage": 88,
+        "range": 10,
+        "intervalGameMs": 2500,
+        "maxTargets": 1
+      },
+      {
+        "kind": "railgun",
+        "name": "Рельсотрон",
+        "damage": 112,
+        "range": 13,
+        "intervalGameMs": 4000,
+        "maxTargets": 1
+      },
+      {
+        "kind": "stick",
+        "name": "Палка",
+        "damage": 10,
+        "range": 1.05,
+        "intervalGameMs": 950,
+        "maxTargets": 1
+      },
+      {
+        "kind": "knife",
+        "name": "Нож",
+        "damage": 14,
+        "range": 1.05,
+        "intervalGameMs": 750,
+        "maxTargets": 1
+      },
+      {
+        "kind": "club",
+        "name": "Дубинка",
+        "damage": 20,
+        "range": 1.15,
+        "intervalGameMs": 900,
+        "maxTargets": 1
+      },
+      {
+        "kind": "machete",
+        "name": "Мачете",
+        "damage": 26,
+        "range": 1.2,
+        "intervalGameMs": 950,
+        "maxTargets": 1
+      },
+      {
+        "kind": "crowbar",
+        "name": "Лом",
+        "damage": 34,
+        "range": 1.25,
+        "intervalGameMs": 1050,
+        "maxTargets": 1
+      },
+      {
+        "kind": "hatchet",
+        "name": "Топорик",
+        "damage": 39,
+        "range": 1.25,
+        "intervalGameMs": 1100,
+        "maxTargets": 1
+      },
+      {
+        "kind": "saber",
+        "name": "Сабля",
+        "damage": 46,
+        "range": 1.4,
+        "intervalGameMs": 1200,
+        "maxTargets": 1
+      },
+      {
+        "kind": "battle-axe",
+        "name": "Копьё",
+        "damage": 54,
+        "range": 1.75,
+        "intervalGameMs": 1350,
+        "maxTargets": 1
+      },
+      {
+        "kind": "spear",
+        "name": "Секира",
+        "damage": 61,
+        "range": 1.4,
+        "intervalGameMs": 1300,
+        "maxTargets": 1
+      },
+      {
+        "kind": "war-hammer",
+        "name": "Молот",
+        "damage": 90,
+        "range": 1.5,
+        "intervalGameMs": 1450,
+        "maxTargets": 1
+      },
+      {
+        "kind": "halberd",
+        "name": "Алебарда",
+        "damage": 78,
+        "range": 1.75,
+        "intervalGameMs": 1550,
+        "maxTargets": 1
+      }
+    ],
+    "forts": [
+      {
+        "kind": "barricade",
+        "name": "Баррикада",
+        "cost": {
+          "coins": 50,
+          "ore": 2,
+          "medkits": 0
+        },
+        "durationGameMs": 40000,
+        "maxHp": 975,
+        "damage": null,
+        "rangeCells": null,
+        "intervalGameMs": null,
+        "description": "Баррикада"
+      },
+      {
+        "kind": "sentry",
+        "name": "Турель",
+        "cost": {
+          "coins": 80,
+          "ore": 4,
+          "medkits": 0
+        },
+        "durationGameMs": 40000,
+        "maxHp": 300,
+        "damage": 15,
+        "rangeCells": 4,
+        "intervalGameMs": 1200,
+        "description": "Турель"
+      }
+    ],
+    "actions": [
+      {
+        "id": "join",
+        "commandType": "join",
+        "name": "Войти",
+        "syntax": "!старт",
+        "phases": [
+          "preparation"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": null,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "move",
+        "commandType": "move",
+        "name": "Идти",
+        "syntax": "!АБ23",
+        "phases": [
+          "preparation",
+          "td-build",
+          "td-assault",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": null,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "cancel",
+        "commandType": "cancel",
+        "name": "Отмена",
+        "syntax": "!отмена",
+        "phases": [
+          "preparation",
+          "td-build",
+          "td-assault",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": null,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "train-shooting",
+        "commandType": "train",
+        "name": "Тренировка стрельбы",
+        "syntax": "!тир",
+        "phases": [
+          "preparation"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 60000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 20,
+          "skillRanks": {
+            "shooting": 1
+          }
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "train-endurance",
+        "commandType": "train",
+        "name": "Тренировка выносливости",
+        "syntax": "!выносливость",
+        "phases": [
+          "preparation"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 60000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 20,
+          "skillRanks": {
+            "endurance": 1
+          }
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "train-medicine",
+        "commandType": "train",
+        "name": "Тренировка медицины",
+        "syntax": "!медицина",
+        "phases": [
+          "preparation"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 60000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 20,
+          "skillRanks": {
+            "medicine": 1
+          }
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "mine",
+        "commandType": "mine",
+        "name": "Добыча руды",
+        "syntax": "!руда",
+        "phases": [
+          "preparation"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 15000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 15,
+            "ore": 3,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "repair",
+        "commandType": "repair",
+        "name": "Ремонт",
+        "syntax": "!ремонт",
+        "phases": [
+          "preparation",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 2,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 5000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "revive",
+        "commandType": "revive",
+        "name": "Помочь",
+        "syntax": "!помочь",
+        "phases": [
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 1
+        },
+        "durationGameMs": 8000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": 1,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": 2,
+        "restoreHp": null,
+        "restoreHpRatio": 0.3,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "heal",
+        "commandType": "heal",
+        "name": "Лечить",
+        "syntax": "!лечить",
+        "phases": [
+          "preparation",
+          "td-build",
+          "td-assault",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 1
+        },
+        "durationGameMs": 5000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": 1,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": 150,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "pickup",
+        "commandType": "pickup",
+        "name": "Подобрать",
+        "syntax": "!подобрать",
+        "phases": [
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": null,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": 1,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "buy",
+        "commandType": "buy",
+        "name": "Купить",
+        "syntax": "!купить id [количество]",
+        "phases": [
+          "preparation",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": null,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "build-tower",
+        "commandType": "build-tower",
+        "name": "Башня",
+        "syntax": "!мороз К13",
+        "phases": [
+          "td-build",
+          "td-assault"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 8000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "upgrade-tower",
+        "commandType": "upgrade-tower",
+        "name": "Улучшить",
+        "syntax": "!улучшить",
+        "phases": [
+          "td-build",
+          "td-assault"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 2000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "build-fort",
+        "commandType": "build-fort",
+        "name": "Укрепление",
+        "syntax": "!баррикада К13",
+        "phases": [
+          "preparation",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 0
+        },
+        "durationGameMs": 40000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": null,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      },
+      {
+        "id": "use-consumable",
+        "commandType": "use-consumable",
+        "name": "Аптечка",
+        "syntax": "!аптечка",
+        "phases": [
+          "preparation",
+          "td-build",
+          "td-assault",
+          "hero-defense"
+        ],
+        "lifeStates": [
+          "alive"
+        ],
+        "cost": {
+          "coins": 0,
+          "ore": 0,
+          "medkits": 1
+        },
+        "durationGameMs": 5000,
+        "cooldownGameMs": 0,
+        "remainingCooldownGameMs": 0,
+        "output": {
+          "resources": {
+            "coins": 0,
+            "ore": 0,
+            "medkits": 0
+          },
+          "xp": 0,
+          "skillRanks": {}
+        },
+        "interactionRangeCells": null,
+        "requiredLevel": 1,
+        "requiredUnlock": null,
+        "maxLevel": null,
+        "maxPerWave": null,
+        "restoreHp": 100,
+        "restoreHpRatio": null,
+        "available": false,
+        "unavailableCode": "CAPABILITY_UNAVAILABLE",
+        "targets": []
+      }
+    ],
+    "coordinateAlphabet": "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"
+  }
+}

@@ -1,0 +1,14 @@
+# Проверка свежести онлайн-копий. Запускается таймером; сбой виден как failed unit и в журнале.
+[Unit]
+Description=Friends Defense: проверка копий
+After=friends-defense.service
+
+[Service]
+Type=oneshot
+User=friends-defense
+Group=friends-defense
+ExecStart=/usr/bin/node /opt/friends-defense/current/dist/ops.js backup-status --config-env=/etc/friends-defense/friends-defense.env
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

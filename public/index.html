@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15110e">
+  <title>Friends Defense</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#map">К карте</a>
+  <h1 class="sr-only">Friends Defense</h1>
+  <span id="world-status" class="sr-only"></span>
+  <main id="layout">
+    <section class="map-section" id="map-section" aria-label="Общая карта">
+      <div class="map-wrap">
+        <canvas id="map" tabindex="0" role="region" aria-label="Карта загружается. Стрелки — обзор; плюс и минус — масштаб; Home — вся карта; Escape — снять выбор"></canvas>
+        <div class="hud-top">
+          <div id="phase-plate" class="phase-plate">
+            <button type="button" id="phase-toggle" class="phase-toggle" aria-expanded="true" aria-controls="phase-details" aria-describedby="phase map-state" title="Свернуть панель волны">
+              <span class="sr-only">Волна </span><span class="medal"><b id="kpi-wave">–</b></span>
+            </button>
+            <div id="phase-details" class="phase-details">
+              <button type="button" id="phase-open" class="ph-main" title="Волна: оборона и статистика">
+                <span class="ph-text"><strong id="phase">Лагерь загружается</strong><span id="map-state" class="map-state" hidden></span></span>
+              </button>
+              <div id="kpis" class="kpis">
+                <button type="button" class="kpi" id="kpi-wall" title="Показать самую повреждённую стену"><span class="sr-only">Стены</span><svg class="kpi-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h9v5H2zm11 0h9v5h-9zM2 12h5v5H2zm7 0h6v5H9zm8 0h5v5h-5zM2 19h9v3H2zm11 0h9v3h-9z"/></svg><span class="bar"><i id="kpi-wall-bar"></i></span><b id="kpi-wall-value">–</b></button>
+                <button type="button" class="kpi" id="kpi-core" title="Показать ядро"><span class="sr-only">Ядро</span><svg class="kpi-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 9l8 13 8-13-8-7Zm0 3.2L16.9 9H7.1L12 5.2Z"/></svg><span class="bar"><i id="kpi-core-bar"></i></span><b id="kpi-core-value">–</b></button>
+              </div>
+            </div>
+          </div>
+          <div class="inventory-dock">
+            <button type="button" id="inventory-toggle" class="inventory-toggle" aria-label="Окно героя" aria-haspopup="menu" aria-controls="hero-menu" aria-expanded="false" title="Инвентарь, таланты, летопись" hidden>
+              <span class="medal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M5 9h14m-7 0v5m0 0-4 6m4-6 4 6"/></svg></span>
+              <span id="inventory-dot" class="inventory-dot" hidden></span>
+            </button>
+            <div id="hero-menu" class="hero-menu" role="menu" aria-label="Окно героя" hidden>
+              <button type="button" role="menuitem" id="hero-menu-inventory" data-tab="inventory">Инвентарь</button>
+              <button type="button" role="menuitem" id="hero-menu-talents" data-tab="talents">Таланты<span id="hero-menu-dot" class="inventory-dot" hidden></span></button>
+              <button type="button" role="menuitem" id="hero-menu-chronicle" data-tab="chronicle">Летопись</button>
+            </div>
+            <section id="hero-inventory" class="inventory-window" role="dialog" aria-labelledby="inventory-title" hidden>
+              <header class="inventory-header">
+                <div><h2 id="inventory-title" class="sr-only">Инвентарь</h2><p id="inventory-hero"></p></div>
+                <div role="tablist" class="hero-tabs" aria-label="Окно героя">
+                  <button type="button" role="tab" id="hero-tab-inventory" aria-controls="hero-panel-inventory" aria-selected="true">Инвентарь</button>
+                  <button type="button" role="tab" id="hero-tab-talents" aria-controls="hero-talents" aria-selected="false" tabindex="-1">Таланты<span id="hero-tab-dot" class="inventory-dot" hidden></span></button>
+                  <button type="button" role="tab" id="hero-tab-chronicle" aria-controls="hero-chronicle" aria-selected="false" tabindex="-1">Летопись</button>
+                </div>
+                <button id="inventory-close" type="button" aria-label="Закрыть инвентарь" title="Закрыть">×</button>
+              </header>
+              <div id="hero-panel-inventory" class="inventory-body" role="tabpanel" aria-labelledby="hero-tab-inventory">
+                <div class="inventory-summary">
+                  <button type="button" id="inventory-armor" class="inventory-card" aria-disabled="true">
+                    <span class="inventory-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 6 8 3l4 4 4-4 4 3-2 13-6 2-6-2Zm1 4 7 4 7-4m-7-3v7"/></svg></span>
+                    <span><span id="inventory-armor-name">Броня</span><strong id="inventory-armor-state"></strong></span>
+                  </button>
+                  <button type="button" id="inventory-medkit" class="inventory-card" title="Лечиться">
+                    <span class="inventory-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-7 6h6m-3-3v6"/></svg></span>
+                    <span><span>Аптечки</span><strong id="inventory-medkit-count"></strong><span class="inventory-heal-label">Лечиться</span></span>
+                  </button>
+                </div>
+                <div id="inventory-spare-armor" class="inventory-list" hidden></div>
+                <h3>Оружие</h3>
+                <div id="inventory-weapons" class="inventory-list"></div>
+                <p id="inventory-no-weapons" class="muted" hidden>Нет оружия</p>
+                <div id="inventory-gear" hidden><h3>Снаряжение</h3><div id="inventory-gear-list" class="inventory-list"></div></div>
+              </div>
+              <div id="hero-talents" class="inventory-body" role="tabpanel" aria-labelledby="hero-tab-talents" hidden></div>
+              <div id="hero-chronicle" class="inventory-body" role="tabpanel" aria-labelledby="hero-tab-chronicle" hidden></div>
+            </section>
+          </div>
+          <ol id="phase-steps" class="steps" aria-label="Цикл волны">
+            <li data-step="preparation"><span class="pip"></span><span class="step-name">Подготовка</span></li>
+            <li data-step="td-build"><span class="pip"></span><span class="step-name">Строительство</span></li>
+            <li data-step="td-assault"><span class="pip"></span><span class="step-name">Штурм</span></li>
+            <li data-step="hero-defense"><span class="pip"></span><span class="step-name">Оборона</span></li>
+          </ol>
+        </div>
+        <div class="cam" role="group" aria-label="Камера">
+          <span id="zoom"></span>
+          <button type="button" id="zoom-in" aria-label="Увеличить масштаб">+</button>
+          <button type="button" id="zoom-out" aria-label="Уменьшить масштаб">−</button>
+          <button type="button" id="fit" aria-label="Вся карта" title="Вся карта">⤢</button>
+          <button type="button" id="follow" aria-pressed="false" aria-label="Следовать за выбранным" title="Следовать за выбранным">◎</button>
+          <details id="layers-menu" class="layers-menu"><summary aria-label="Слои карты" title="Слои карты"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 10 5-10 5L2 8l10-5Zm-7.6 8.3L12 15l7.6-3.7L22 12.5 12 17.5 2 12.5l2.4-1.2Zm0 4.5L12 19.5l7.6-3.7L22 17 12 22 2 17l2.4-1.2Z"/></svg></summary>
+            <fieldset class="layers"><legend class="sr-only">Слои карты</legend>
+              <label><input id="grid" type="checkbox" checked>Сетка</label>
+              <label><input id="routes" type="checkbox" checked>Маршруты врагов</label>
+              <label><input id="build-cells" type="checkbox" checked>Клетки строительства</label>
+              <label><input id="range" type="checkbox" checked>Дальность выбранного</label>
+              <label><input id="rulers" type="checkbox">Координаты по краям</label>
+              <p class="map-help">Обзор: перетаскивание, колёсико, щипок · стрелки, + / −, Home. Щелчок — выбрать клетку или объект; правая кнопка или долгое нажатие — действия с ним; Escape — закрыть меню и снять выбор; двойной щелчок — к выбранному, а после входа — герой идёт в эту клетку.</p>
+            </fieldset>
+          </details>
+          <button type="button" id="map-collapse" class="pane-collapse" aria-expanded="true" aria-label="Свернуть карту" title="Свернуть карту" hidden>▾</button>
+          <span id="map-collapsed-title" class="map-collapsed-title" hidden>Карта свёрнута</span>
+        </div>
+        <div id="quick-bar" class="quick-bar" role="menu" aria-label="Действия на карте" hidden></div>
+        <p id="art-status" role="status">Загружаем карту и рисунки…</p>
+        <button id="art-retry" type="button" hidden>Повторить загрузку</button>
+      </div>
+      <section id="wave-leaderboard" class="wave-leaderboard" aria-label="Итоги волны" tabindex="-1" hidden>
+        <header class="wave-leaderboard-header"><div><span id="wave-leaderboard-wave" class="wave-leaderboard-wave"></span><div><span id="wave-leaderboard-badge" class="wave-leaderboard-badge">TD</span><h2 id="wave-leaderboard-title"></h2></div></div><div class="wave-leaderboard-header-actions"><button type="button" id="wave-leaderboard-minimize" aria-label="Свернуть итоги" title="Свернуть">−</button><button type="button" id="wave-leaderboard-close" aria-label="Закрыть итоги" title="Закрыть">×</button></div></header>
+        <div class="wave-leaderboard-timer" aria-hidden="true"><i id="wave-leaderboard-timer-fill"></i></div>
+        <div id="wave-leaderboard-body" class="wave-leaderboard-body"></div>
+        <footer class="wave-leaderboard-footer"><button type="button" id="wave-leaderboard-back">← Назад</button><span id="wave-leaderboard-progress" aria-live="polite"></span><button type="button" id="wave-leaderboard-next">Далее →</button></footer>
+      </section>
+      <button id="wave-leaderboard-chip" class="wave-leaderboard-chip" type="button" hidden></button>
+      <div class="map-notices">
+        <div id="outcome" class="outcome" hidden><p id="outcome-text"></p><button type="button" id="outcome-close" aria-label="Скрыть итог">×</button></div>
+        <div id="hd-notice" class="hd-notice" role="status" hidden></div>
+        <div id="play-toast" class="play-toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+    <aside id="side">
+      <div class="side-top tools">
+        <a id="play-login" class="play-login" href="/auth/discord/login" hidden>Войти через Discord</a>
+        <span id="connection" role="status" data-state="connecting">Подключаемся…</span>
+        <button type="button" id="retry-connection" hidden>Повторить подключение</button>
+        <span id="test-banner" class="chip test" title="Тестовый режим · искусственные участники · локальный оператор" hidden><span aria-hidden="true">Тест</span><span class="sr-only">Тестовый режим · искусственные участники · локальный оператор</span></span>
+        <details id="user-menu" class="user-menu"><summary aria-label="Меню"><span class="user-avatar" aria-hidden="true">☰</span><span id="play-user" class="play-user" hidden></span></summary>
+          <div class="user-menu-list">
+            <div id="sound-control" class="sound-control"></div>
+            <a id="help-link" href="/help" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 15.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm1.3-5.3v.8h-2.5v-1.1c0-1.6 2.6-2 2.6-3.4 0-.8-.6-1.3-1.4-1.3-.9 0-1.5.6-1.6 1.4L8 8.2C8.3 6.3 9.9 5 12 5c2.3 0 3.9 1.3 3.9 3.3 0 2.1-2.6 2.7-2.6 3.9Z"/></svg><span class="label">Как играть</span></a>
+            <button type="button" id="menu-commands">Справочник и команды</button>
+            <a id="admin-badge" href="#admin-panel" hidden>Администратор</a>
+            <div id="user-menu-play" hidden></div>
+          </div>
+        </details>
+      </div>
+      <div id="side-resizer" class="side-resizer" role="separator" aria-orientation="vertical" aria-label="Ширина боковой панели" tabindex="0"></div>
+      <section id="play-panel" class="play-panel" hidden aria-label="Мой герой"></section>
+      <div id="play-resizer" class="pane-resizer" role="separator" aria-orientation="horizontal" aria-label="Высота панели героя" tabindex="0"></div>
+      <section id="inspection-panel" class="is-empty" aria-labelledby="inspection-heading">
+        <div class="panel-heading"><h2 id="inspection-heading">Сведения</h2><button type="button" id="close-inspector" aria-label="Закрыть сведения" hidden>Закрыть</button></div>
+        <p id="inspection-stale" class="muted" hidden>Состояние показано из последнего полученного снимка.</p>
+        <div id="play-actions" class="play-actions" hidden></div>
+        <div id="inspector">Выберите объект или участника, чтобы увидеть сведения.</div>
+      </section>
+      <div id="inspection-resizer" class="pane-resizer" role="separator" aria-orientation="horizontal" aria-label="Высота панели сведений" tabindex="0"></div>
+      <div class="panels" id="side-panels">
+        <div class="sheet-head"><h2 id="sheet-title">Волна</h2><button type="button" id="sheet-close" aria-label="Закрыть">×</button></div>
+        <nav id="mobile-tabs" class="panel-tabs" aria-label="Панели">
+          <a id="dock-login" class="dock-login" href="/auth/discord/login">Войти</a>
+          <button type="button" data-mobile-panel="roster" aria-pressed="true" aria-controls="roster-panel">Отряд</button>
+          <button type="button" data-mobile-panel="stats" aria-pressed="false" aria-controls="stats-panel">Волна</button>
+          <button type="button" data-mobile-panel="commands" aria-pressed="false" aria-controls="commands-panel">Справочник</button>
+          <button type="button" id="dock-more" class="dock-more" aria-label="Меню" aria-haspopup="true">⋯</button>
+        </nav>
+        <section id="roster-panel" aria-labelledby="roster-heading">
+          <h2 id="roster-heading" class="sr-only">Участники</h2><button type="button" id="roster-toggle" class="roster-toggle" aria-expanded="true" aria-controls="roster">Отряд</button><p id="roster-count" class="muted">Состав загружается…</p><div id="roster">Список загружается…</div>
+        </section>
+        <details id="objects-panel"><summary>Объекты на карте</summary><div id="objects"></div></details>
+        <details id="stats-panel"><summary>Оборона и статистика</summary><p class="wave-kpis"><span class="kpi wide"><span>Защитники</span><b id="kpi-people">–</b></span><span class="kpi wide"><span>Скорость</span><b id="kpi-speed">–</b></span></p><div id="defense">Оборона загружается…</div><div id="stats-detail">Статистика загружается…</div></details>
+        <details id="commands-panel"><summary>Команды в Discord · справочник</summary>
+          <p class="help-cta"><a href="/help" target="_blank" rel="noopener">Все правила, цены и фазы — на странице «Как играть» ↗</a></p>
+          <p class="muted">Команды только для чтения и копирования. Для игры отправляйте их боту в личных сообщениях.</p><div id="commands">Справочник загружается…</div>
+        </details>
+        <section id="admin-panel" hidden aria-label="Пульт администратора"></section>
+      </div>
+    </aside>
+  </main>
+  <footer class="sr-only"><span><span id="footer-mode">Только наблюдение · управление — в личных сообщениях Discord-боту</span> · <a href="/help" target="_blank" rel="noopener">Как играть</a></span></footer>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+</body>
+</html>
