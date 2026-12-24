@@ -4,9 +4,9 @@ test('production entry trusted join/move -> same HTTP/WS observer, replay/restar
  const sound=await fetch(url+'/sounds/tower-ballista.mp3');
  assert.equal(sound.status,200);assert.equal(sound.headers.get('content-type'),'audio/mpeg');
  assert.ok((await sound.arrayBuffer()).byteLength>0);
- assert.equal((await fetch(url+'/sounds/tower-spikes.mp3')).status,404);
+ assert.equal((await fetch(url+'/sounds/no-such-sound.mp3')).status,404);
  const credits=await fetch(url+'/sounds/credits.txt');
- assert.equal(credits.status,200);assert.match(await credits.text(),/freesound\.org/);
+ assert.equal(credits.status,200);assert.match(await credits.text(),/generated with AI/);
  const font=await fetch(url+'/fonts/golos-text-cyrillic-400-normal.woff2');assert.equal(font.status,200);assert.equal(font.headers.get('content-type'),'font/woff2');assert.ok((await font.arrayBuffer()).byteLength>0);assert.equal((await fetch(url+'/fonts/x.ttf')).status,404);
  const joined=await send(dir,{receipt:'first_join',displayName:'Ира'});assert.equal(joined.ok,true);const cli=spawn(process.execPath,['scripts/simulate.mjs','--config-env='+file,'--actor=private_actor','--receipt=cli_status','--command=!статус'],{cwd:root,windowsHide:true});let output='';cli.stdout.on('data',d=>output+=d);await once(cli,'exit');assert.equal(cli.exitCode,0);assert.equal(JSON.parse(output).code,'STATUS');
  const moved=await send(dir,{receipt:'first_move',command:'!АБ23'});assert.equal(moved.ok,true);const snapshot=await (await fetch(url+'/api/snapshot')).json();assert.equal(snapshot.players[0].id,joined.data.playerId);assert.deepEqual(snapshot.players[0].task.targetCell,{x:34,y:22});

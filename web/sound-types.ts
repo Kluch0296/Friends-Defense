@@ -13,6 +13,8 @@ export type CombatSound=typeof COMBAT_SOUNDS[number];
 export type UiSound=typeof UI_SOUNDS[number];
 export type SoundName=CombatSound|UiSound;
 export type SoundBus='combat'|'ui';
+/** Revised recordings keep their filenames on the server, so the version tells browsers to fetch them again. */
+export const recordingUrl=(name:string):string=>`/sounds/${name}.mp3?v=3`;
 export const soundBus=(name:SoundName):SoundBus=>(UI_SOUNDS as readonly string[]).includes(name)?'ui':'combat';
 
 export interface SoundCue {

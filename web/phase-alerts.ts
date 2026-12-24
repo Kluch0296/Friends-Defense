@@ -1,4 +1,5 @@
 import type {Phase, PublicSnapshot} from '../src/shared/contracts.js';
+import {recordingUrl} from './sound-types.js';
 
 export interface PhaseAlerts {
   update(snapshot: PublicSnapshot): void;
@@ -11,6 +12,7 @@ const NOTES: Record<Exclude<Phase, 'hero-defense'>, readonly number[]> = {
   'td-build': [523.25, 659.25],
   'td-assault': [392, 523.25],
 };
+const PHASES: readonly Phase[] = ['preparation', 'td-build', 'td-assault', 'hero-defense'];
 const HORN_HARMONICS = Float32Array.of(0, 1, 0.68, 0.38, 0.23, 0.12, 0.06, 0.03);
 
 function connectVolume(context: AudioContext): GainNode {
@@ -48,14 +50,25 @@ function playDefenseHorn(context: AudioContext, volume: GainNode, start: number)
 export function createPhaseAlerts(volume: () => number): PhaseAlerts | undefined {
   if (typeof window.AudioContext !== 'function') return undefined;
   let audio: { context: AudioContext; volume: GainNode } | undefined;
+  const recordings = new Map<Phase, AudioBuffer>();
   let epoch: string | undefined;
   let announcedPhaseId: string | undefined;
+
+  function preloadRecordings(context: AudioContext) {
+    for (const phase of PHASES) {
+      void (async () => {
+        const response = await fetch(recordingUrl('phase-' + phase));
+        if (response.ok) recordings.set(phase, await context.decodeAudioData(await response.arrayBuffer()));
+      })().catch(() => {});
+    }
+  }
 
   function unlock() {
     try {
       if (!audio) {
         const context = new window.AudioContext();
         audio = { context, volume: connectVolume(context) };
+        preloadRecordings(context);
       }
       if (audio.context.state !== 'running') void audio.context.resume().catch(() => {});
     } catch {}
@@ -73,6 +86,16 @@ export function createPhaseAlerts(volume: () => number): PhaseAlerts | undefined
     const { context } = audio;
     audio.volume.gain.value = level;
     const start = context.currentTime + 0.01;
+    const recording = recordings.get(phase);
+    if (recording) {
+      const source = context.createBufferSource();
+      source.buffer = recording;
+      source.connect(audio.volume);
+      source.onended = () => source.disconnect();
+      source.start(start);
+      return;
+    }
+    // Synthesized signals stand in until the recording has loaded.
     if (phase === 'hero-defense') {
       playDefenseHorn(context, audio.volume, start);
       return;

@@ -1,4 +1,4 @@
-import {DEFAULT_SOUND_SETTINGS, soundBus} from './sound-types.js';
+import {DEFAULT_SOUND_SETTINGS, recordingUrl, soundBus} from './sound-types.js';
 import type {SoundBus, SoundCue, SoundEngine, SoundName, SoundSettings} from './sound-types.js';
 
 const SETTINGS_KEY = 'friends-defense.sound-settings';
@@ -90,11 +90,12 @@ const defeatLayers = [392, 330, 262, 196].map((f, i) => toneLayer(i * 0.18, 'tri
 
 const RECORDING_NAMES = [
   'shot-pistol', 'shot-shotgun', 'shot-automatic', 'shot-machinegun', 'shot-rifle', 'shot-heavy', 'shot-railgun',
-  'tower-frost', 'tower-fire', 'tower-trap', 'tower-ballista', 'tower-mortar',
+  'tower-frost', 'tower-fire', 'tower-spikes', 'tower-trap', 'tower-ballista', 'tower-mortar',
   'melee-blade', 'melee-heavy-blade', 'melee-blunt', 'melee-heavy-blunt', 'melee-spear',
   'enemy-hit-wall', 'enemy-hit-barricade', 'enemy-hit-sentry', 'enemy-hit-core',
   'enemy-kill', 'hero-wound', 'heal', 'revive', 'bag-drop', 'bag-pickup', 'gear-return',
   'work-hammer', 'work-repair',
+  'purchase', 'sell', 'equip', 'command-fail', 'build-complete', 'upgrade-complete', 'repair-complete', 'victory', 'defeat',
 ] as const satisfies readonly SoundName[];
 
 const RECORDING_ALIASES = {
@@ -103,9 +104,9 @@ const RECORDING_ALIASES = {
   'enemy-hit-hero': 'melee-blunt',
 } as const satisfies Partial<Record<SoundName, typeof RECORDING_NAMES[number]>>;
 
-type RecordedSound = typeof RECORDING_NAMES[number] | keyof typeof RECORDING_ALIASES;
 const recordingAliases: Partial<Record<SoundName, typeof RECORDING_NAMES[number]>> = RECORDING_ALIASES;
 
+/** Played while the recording of the same name is still loading, or when it could not be loaded. */
 const SYNTHESIZED: Partial<Record<SoundName, Layer[]>> = {
   'tower-spikes': [
     toneLayer(0, 'square', 600, 300, 0.05, {peak: 0.2}),
@@ -148,7 +149,7 @@ const SYNTHESIZED: Partial<Record<SoundName, Layer[]>> = {
   ],
   victory: victoryLayers,
   defeat: defeatLayers,
-} satisfies Record<Exclude<SoundName, RecordedSound>, Layer[]>;
+};
 
 // ---------- synthesis ----------
 
@@ -365,9 +366,7 @@ export function createSoundEngine(storage: SoundStorage | undefined = defaultSto
   function preloadRecordings(context: AudioContext) {
     for (const name of RECORDING_NAMES) {
       void (async () => {
-        // Revised recordings keep their filenames on the server.
-        const version = name === 'shot-machinegun' || name === 'work-repair' ? '?v=2' : '';
-        const response = await fetch(`/sounds/${name}.mp3${version}`);
+        const response = await fetch(recordingUrl(name));
         if (response.ok) recordings.set(name, await context.decodeAudioData(await response.arrayBuffer()));
       })().catch(() => {});
     }

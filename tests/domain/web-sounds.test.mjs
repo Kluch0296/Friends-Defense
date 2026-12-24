@@ -1,6 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync} from 'node:fs';import {moduleAt} from '../helpers.mjs';
 const {eventCue,GameSounds,weaponSound}=await moduleAt('web/game-sounds.ts');
 const soundEngineModule=await moduleAt('web/sound-engine.ts');
+const {COMBAT_SOUNDS,UI_SOUNDS}=await moduleAt('web/sound-types.ts');
+const {createPhaseAlerts}=await moduleAt('web/phase-alerts.ts');
 const {WEAPON_COMMAND_NAMES}=await moduleAt('src/shared/contracts.ts');
 const base=(patch={})=>({sessionEpoch:'epoch_a',serverWallMs:10000,gameMs:0,paused:false,map:{id:'map_a',width:20,height:20},
  players:[{id:'p1',name:'Hero',combat:{weaponKind:'rifle'},task:null,lifeState:'alive'}],enemies:[],towers:[],forts:[],walls:[],core:{id:'core',mapId:'map_a',cell:{x:10,y:10},hp:10,maxHp:10},events:[],...patch});
@@ -230,10 +232,19 @@ test('recorded cues preload the packaged MP3s and share the existing sound graph
  const originalWindow=globalThis.window;
  globalThis.window={AudioContext};
  t.after(()=>{if(originalWindow===undefined)delete globalThis.window;else globalThis.window=originalWindow;});
+ let online=false;
  t.mock.method(globalThis,'fetch',async url=>{
+  if(!online)throw new Error('offline');
   requested.push(url);
   return {ok:true,arrayBuffer:async()=>new TextEncoder().encode(url).buffer};
  });
+ const offline=soundEngineModule.createSoundEngine();
+ offline.unlock();
+ await new Promise(setImmediate);
+ offline.play({name:'victory'});
+ assert.ok(started.length>0&&started.every(source=>source.frequency),'the synthesizer stands in for a recording that did not load');
+ started.length=0;online=true;
+
  const engine=soundEngineModule.createSoundEngine();
  engine.unlock();
  engine.play({name:'tower-ballista'});
@@ -242,14 +253,12 @@ test('recorded cues preload the packaged MP3s and share the existing sound graph
  engine.unlock();
  assert.equal(new Set(requested).size,requested.length,'samples are fetched once per context');
  for(const url of requested)assert.ok(existsSync('public'+url.split('?')[0]),url+' is packaged');
- assert.ok(requested.includes('/sounds/shot-machinegun.mp3?v=2'));
- assert.ok(requested.includes('/sounds/work-repair.mp3?v=2'));
- assert.ok(!requested.includes('/sounds/tower-spikes.mp3'));
- assert.ok(!requested.includes('/sounds/victory.mp3'));
+ const aliases=['shot-sentry','shot-plain','enemy-hit-hero'];
+ for(const name of [...COMBAT_SOUNDS,...UI_SOUNDS])assert.equal(requested.includes(`/sounds/${name}.mp3?v=3`),!aliases.includes(name),name);
 
  engine.play({name:'tower-ballista',pitch:1.25});
  engine.play({name:'shot-sentry'});
- assert.deepEqual(started.map(source=>source.buffer),['/sounds/tower-ballista.mp3','/sounds/shot-pistol.mp3']);
+ assert.deepEqual(started.map(source=>source.buffer),['/sounds/tower-ballista.mp3?v=3','/sounds/shot-pistol.mp3?v=3']);
  assert.ok(started[0].playbackRate.value>1.1,'events still adjust playback pitch');
  engine.setSettings({muted:true});
  engine.play({name:'tower-mortar'});
@@ -257,7 +266,7 @@ test('recorded cues preload the packaged MP3s and share the existing sound graph
  engine.setSettings({muted:false});
  engine.play({name:'tower-spikes'});
  engine.play({name:'victory'});
- assert.ok(started.slice(2).some(source=>source.frequency),'spikes and alerts still use the synthesizer');
+ assert.deepEqual(started.slice(2).map(source=>source.buffer),['/sounds/tower-spikes.mp3?v=3','/sounds/victory.mp3?v=3']);
 
  const beforeBursts=started.length;
  const machinegun={name:'shot-machinegun',sourceId:'t_gun'};
@@ -265,11 +274,34 @@ test('recorded cues preload the packaged MP3s and share the existing sound graph
  engine.play(machinegun);
  engine.play({...machinegun,sourceId:'p1'});
  assert.deepEqual(started.slice(beforeBursts).map(source=>source.buffer),[
-  '/sounds/shot-machinegun.mp3?v=2','/sounds/shot-machinegun.mp3?v=2',
+  '/sounds/shot-machinegun.mp3?v=3','/sounds/shot-machinegun.mp3?v=3',
  ],'a weapon cannot layer its playing burst, but other weapons can fire');
  started[beforeBursts].onended();
  engine.play(machinegun);
  assert.equal(started.length,beforeBursts+3,'the weapon can fire again after the recording ends');
+});
+
+test('phase alerts play the packaged recording of the phase at the alert volume',async t=>{
+ const started=[],listeners={},gains=[];
+ class AudioContext{
+  state='running';currentTime=0;destination={};
+  createGain(){const gain={value:1,setTargetAtTime(){}};gains.push(gain);return {gain,connect(){},disconnect(){}};}
+  createBufferSource(){return {connect(){},disconnect(){},start(){started.push(this.buffer);}};}
+  async decodeAudioData(data){return new TextDecoder().decode(data);}
+ }
+ const original={window:globalThis.window,document:globalThis.document};
+ globalThis.window={AudioContext};globalThis.document={addEventListener(type,listener){listeners[type]=listener;}};
+ t.after(()=>{for(const key of ['window','document'])if(original[key]===undefined)delete globalThis[key];else globalThis[key]=original[key];});
+ t.mock.method(globalThis,'fetch',async url=>({ok:existsSync('public'+url.split('?')[0]),arrayBuffer:async()=>new TextEncoder().encode(url).buffer}));
+ const alerts=createPhaseAlerts(()=>0.5);
+ listeners.click();
+ await new Promise(setImmediate);
+ const phases=['preparation','td-build','td-assault','hero-defense'];
+ const at=(phase,phaseId)=>alerts.update({sessionEpoch:'epoch_a',enemies:[{}],run:{phase,phaseId}});
+ at('preparation','first');
+ phases.forEach((phase,index)=>at(phase,'p'+index));
+ assert.deepEqual(started,phases.map(phase=>`/sounds/phase-${phase}.mp3?v=3`),'every phase has a packaged recording; the first frame is silent');
+ assert.equal(gains[0].value,0.5);
 });
 
 test('sound settings: alerts default to 1, the legacy phase-sound off choice maps to 0, stored values win and clamp',()=>{
